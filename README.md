@@ -34,7 +34,8 @@ npm run demo                # 纯 Node 离线跑核心逻辑（不启浏览器�
 npm run repro               # 一键复现：串行跑 tsc/vitest/demo/build/prod-check，逐条退出码写进 docs/checks/repro.txt，末行 REPRO_EXIT=0
 npm run check:prod          # 扫 dist 产物：不得含固定图形码分支与 data-code；CSP meta 存在、无内联 script；再起 vite preview 用 playwright 验首屏无违规，结果写 docs/checks/prod-build.txt
 npm run shots               # 重新生成 publish/docs/screenshots 截图与 publish/docs/checks/ac-states.log
-npm run determinism         # 两轮截图 + 状态日志归一化比对，DETERMINISM_DIFFS=0
+npm run determinism         # 连续两轮截图，去掉首列时间戳后逐字节比对状态日志，末行 DETERMINISM_EXIT=0
+npm run verify:remote       # 匿名下载已推送的 codeload tar.gz，打印 REMOTE 字节数 / sha256 / 文件数，末行 REMOTE_EXIT=0
 ```
 
 ## 目录
@@ -81,6 +82,7 @@ utm 不参与暂存：只在 `readUtm` 读取时按 `[A-Za-z0-9._-]` 白名单�
 | --- | --- | --- |
 | `VITE_JOIN_API_BASE` | 后端地址；为空则走前端 mock | 空（mock） |
 | `VITE_DUPLICATE_APPLICATION_NO` | 演示环境里「既有申请」的编号，duplicate 分支原样返回 | `JN-2026-004271` |
+| `VITE_DEMO_SEED` | 演示数据种子：申请编号与图形码令牌都由它派生（纯函数，不读时钟/随机数），换种子才会换编号 | `clawhunt-3083-demo` |
 
 样例见仓库根目录 `.env.example`（复制成 `.env.local` 生效）。前端可在构建期被覆盖的配置集中在
 `src/lib/mock-config.ts` 一个文件里，只含演示数据，不含任何真实密钥；**后端密钥只从服务端环境变量读取**，

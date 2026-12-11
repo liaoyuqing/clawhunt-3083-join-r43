@@ -1,6 +1,6 @@
 import type { JoinFormState, JoinSubmitPayload, JoinSubmitResult, UtmParams } from "../types";
 import { CAPTCHA_CHARS } from "../options";
-import { duplicateApplicationNo } from "./mock-config";
+import { demoSeed, deriveApplicationDigits, deriveDigits, duplicateApplicationNo } from "./mock-config";
 
 export const FORM_VERSION = "join-form/1.0.0";
 export const SMS_COOLDOWN_SECONDS = 60;
@@ -97,19 +97,19 @@ export interface MockApiOptions {
   /** 预置既有申请的编号，duplicate 分支原样返回（默认 DUPLICATE_APPLICATION_NO）。 */
   duplicateApplicationNo?: string;
   uploadTickMs?: number;
-  rand?: () => number;
 }
 
 /** mock 接口：行为与契约一致，测试与演示都用它；所有数据均为虚构。 */
 export function createMockApi(options: MockApiOptions = {}): JoinApi {
   const duplicateMobiles = new Set(options.duplicateMobiles ?? []);
   const tickMs = options.uploadTickMs ?? 120;
-  const rand = options.rand ?? Math.random;
   const issued: string[] = [];
   /** 预置既有申请的编号：同一手机号再次提交时沿用第一次的编号。 */
   const duplicateNo = options.duplicateApplicationNo ?? DUPLICATE_APPLICATION_NO;
   const submittedMobiles = new Map<string, string>(Array.from(duplicateMobiles, (mobile) => [mobile, duplicateNo]));
   let ticketSeq = 0;
+  /** 申请编号序号：只在真正 created 时自增，编号由种子派生。 */
+  let applicationSeq = 0;
   /** 令牌签发序号：同一手机号取「最新一张」，移动端未消费的旧令牌自动作废（换一张即失效上一张）。 */
   const latestTicket = new Map<string, number>();
   /** 已签发令牌：token -> { mobile, expires_at, used_at }。真实实现里这张表在服务端。 */
@@ -148,7 +148,7 @@ export function createMockApi(options: MockApiOptions = {}): JoinApi {
     async fetchCaptcha(mobile) {
       ticketSeq += 1;
       const seq = ticketSeq;
-      const token = `cap-${seq}-${Math.floor(rand() * 1e6)}`;
+      const token = `cap-${seq}-${deriveDigits(demoSeed, "captcha:" + seq, 1000000)}`;
       const expires_at = Date.now() + CAPTCHA_TTL_SECONDS * 1000;
       latestTicket.set(mobile, seq);
       tokens.set(token, { mobile, expires_at, seq });
@@ -165,12 +165,13 @@ export function createMockApi(options: MockApiOptions = {}): JoinApi {
       checkCaptcha(payload.contact.captcha_token, payload.contact.mobile, true);
       await new Promise((resolve) => setTimeout(resolve, 30));
       const now = new Date().toISOString();
-      const digits = String(Math.floor(rand() * 900000) + 100000);
-      const applicationNo = `JN-${new Date().getFullYear()}-${digits}`;
       const existing = submittedMobiles.get(payload.contact.mobile);
       if (existing) {
         return { status: "duplicate", application_no: existing, advisor_contact_sla_hours: 48, accepted_at: now };
       }
+      applicationSeq += 1;
+      // 编号 = 种子 + 序号派生：同一份演示重复跑得到同一个编号，两次日志逐字节可比
+      const applicationNo = `JN-${new Date().getFullYear()}-${deriveApplicationDigits(demoSeed, applicationSeq)}`;
       submittedMobiles.set(payload.contact.mobile, applicationNo);
       return { status: "created", application_no: applicationNo, advisor_contact_sla_hours: 48, accepted_at: now };
     },

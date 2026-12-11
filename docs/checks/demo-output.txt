@@ -3,8 +3,8 @@
 [2] intro_limit max=500 input_len=501 input_has_error=true can_advance=false counter="501 / 500" message="企业简介不超过 500 字（当前 501 字）"
 [3] draft_has_mobile=false draft_has_sms=false draft_has_captcha=false draft_len=352 restored_mobile=""
 [4] duplicate_preset status=duplicate no=JN-2026-004271 repeat_no=JN-2026-004271
-[5] first_submit status=created no=JN-2026-550000
-[6] repeat_submit status=duplicate no=JN-2026-550000 same_as_first=true
+[5] first_submit status=created no=JN-2026-938764
+[6] repeat_submit status=duplicate no=JN-2026-938764 same_as_first=true
 [7] utm {"utm_source":"test","utm_medium":"shot","utm_campaign":"ac1"} form_version=join-form/1.0.0
 [8] intro_blocks_next_with_others_valid others_valid=true intro_len=501 can_advance=false error_intro="企业简介不超过 500 字（当前 501 字）"
 [9] captcha_required_blocks_submit blocked=true submit_calls=0 code=CAPTCHA_REQUIRED ttl_seconds=300

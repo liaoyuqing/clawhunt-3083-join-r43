@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { JoinPage } from "./JoinPage";
-import { createMockApi } from "./lib/api";
-import { DUPLICATE_MOBILE } from "./lib/api";
+import { createMockApi, DUPLICATE_MOBILE } from "./lib/api";
 
 /** 申请页的固定入口路径；其它路径一律 replaceState 到这里，query 原样保留（utm 不丢）。 */
 export const JOIN_PATH = "/join";
@@ -14,14 +13,28 @@ export function resolveRoute(input: string): string {
   return (path === JOIN_PATH ? path : JOIN_PATH) + search;
 }
 
+/**
+ * 演示用页面信息：成功页展示的申请编号与「已收到」文案都在这里，改文案不用翻组件。
+ * 生产环境由后端返回的应用编号覆盖，这里只做演示与单测断言用。
+ */
+const DEMO_PAGE_INFO = {
+  /** 预置「已存在申请」的手机号，用于现场验证 duplicate 分支。 */
+  duplicateMobile: DUPLICATE_MOBILE,
+  /** 入会申请提交成功后的咨询服务说明（与 src/components/SuccessView.tsx 的 ADVISOR_SLA_TEXT 同值）。 */
+  contactNote: "招商顾问将在 2 个工作日内联系您"
+} as const;
+
+/** 页面信息出口：组件按字段读取，避免在 JSX 里散落演示常量。 */
+export { DEMO_PAGE_INFO };
+
 function currentLocation(): string {
   if (typeof window === "undefined") return JOIN_PATH;
   return window.location.pathname + window.location.search;
 }
 
 export function App() {
-  // 演示环境用 mock：把 13900001111 当作「后端已存在申请」的手机号，便于现场验证 duplicate 分支。
-  const api = useMemo(() => createMockApi({ duplicateMobiles: [DUPLICATE_MOBILE] }), []);
+  // 演示环境用 mock：预置手机号按 DEMO_PAGE_INFO 登记，便于现场验证 duplicate 分支。
+  const api = useMemo(() => createMockApi({ duplicateMobiles: [DEMO_PAGE_INFO.duplicateMobile] }), []);
   const raw = currentLocation();
   const [route, setRoute] = useState(() => resolveRoute(raw));
 

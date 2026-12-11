@@ -197,7 +197,7 @@ describe("短信验证码 60 秒倒计时（假计时器，按截止时间戳）
   });
 
   async function reachSendButton() {
-    const api = createMockApi({ rand: () => 0.5 });
+    const api = createMockApi({});
     const { container: el } = renderPage({ api, initialForm: filledForm() });
     await act(async () => {
       fireEvent.click(byTestId(el, "btn-next"));
@@ -263,7 +263,7 @@ describe("短信验证码 60 秒倒计时（假计时器，按截止时间戳）
   });
 
   it("倒计时期间再次点击发送不会重复调用接口", async () => {
-    const api = createMockApi({ rand: () => 0.5 });
+    const api = createMockApi({});
     const spy = vi.spyOn(api, "sendSms");
     const { container: el } = renderPage({ api, initialForm: filledForm() });
     await act(async () => {
@@ -295,7 +295,7 @@ function payloadFor(mobile: string, captchaToken?: string): JoinSubmitPayload {
 
 describe("提交、utm 与 duplicate", () => {
   function spyApi(overrides: Partial<JoinApi> = {}) {
-    const base = createMockApi({ rand: () => 0.5, uploadTickMs: 0 });
+    const base = createMockApi({ uploadTickMs: 0 });
     // 测试里 mock 上传瞬时完成（真实实现分 5 段推进度，耗时由 uploadTickMs 控制）
     base.uploadBusinessPlan = async (_file, onProgress) => { onProgress(100); };
     const submit = vi.fn<JoinApi["submit"]>(overrides.submit ?? base.submit);
@@ -304,7 +304,7 @@ describe("提交、utm 与 duplicate", () => {
   }
 
   it("提交体带 utm_source=test，成功页显示 application_no 与 2 个工作日内联系文案", async () => {
-    const base = createMockApi({ rand: () => 0.5, uploadTickMs: 0 });
+    const base = createMockApi({ uploadTickMs: 0 });
     const submit = vi.fn<JoinApi["submit"]>((payload) => base.submit(payload));
     submit.mockClear();
     const api: JoinApi = { ...base, submit };
@@ -356,7 +356,7 @@ describe("提交、utm 与 duplicate", () => {
   });
 
   it("mock 对已有申请的手机号返回预置编号，同一手机号再次提交沿用第一次的编号", async () => {
-    const api = createMockApi({ rand: () => 0.5, duplicateMobiles: ["13900001111"] });
+    const api = createMockApi({ duplicateMobiles: ["13900001111"] });
     const tokenFor = async (mobile: string) => (await api.fetchCaptcha(mobile)).captcha_token;
     const first = await api.submit(payloadFor("13900001111", await tokenFor("13900001111")));
     expect(first.status).toBe("duplicate");
@@ -385,7 +385,7 @@ describe("提交、utm 与 duplicate", () => {
 
 describe("图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号）", () => {
   async function apiWithTokens() {
-    const base = createMockApi({ rand: () => 0.5, uploadTickMs: 0 });
+    const base = createMockApi({ uploadTickMs: 0 });
     const submitCalls: JoinSubmitPayload[] = [];
     const submit = vi.fn(async (payload: JoinSubmitPayload) => {
       submitCalls.push(payload);
@@ -413,7 +413,7 @@ describe("图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机�
   it("令牌过期时提交被拦截，提交接口调用 0 次", async () => {
     // 注意：apiWithTokens 的 fetchCaptcha 是 mock，取到的令牌并不登记在 mock 的令牌表里，
     // 因此这组用例直接对真实 createMockApi 做断言，不经过 spy。
-    const api = createMockApi({ rand: () => 0.5 });
+    const api = createMockApi({});
     let submitCalls = 0;
     const counted: JoinApi = {
       ...api,
@@ -436,7 +436,7 @@ describe("图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机�
 
 
   it("令牌用过一次即作废：第二次提交不再带出可用令牌", async () => {
-    const api = createMockApi({ rand: () => 0.5 });
+    const api = createMockApi({});
     const token = await api.fetchCaptcha(MOBILE);
     expect(token.expires_at - Date.now()).toBeGreaterThan(4 * 60 * 1000);
     expect(token.expires_at - Date.now()).toBeLessThanOrEqual(CAPTCHA_TTL_SECONDS * 1000);
@@ -538,7 +538,7 @@ describe("确认摘要与商业计划书上传", () => {
 
 describe("图形验证码画布与输入校验", () => {
   function spyApi() {
-    const base = createMockApi({ rand: () => 0.5, uploadTickMs: 0 });
+    const base = createMockApi({ uploadTickMs: 0 });
     base.uploadBusinessPlan = async (_file, onProgress) => { onProgress(100); };
     const submit = vi.fn<JoinApi["submit"]>(base.submit);
     const api: JoinApi = { ...base, submit };

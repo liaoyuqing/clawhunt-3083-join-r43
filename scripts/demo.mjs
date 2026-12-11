@@ -153,7 +153,7 @@ const restored = lib.loadDraft(lib.EMPTY_FORM, storage);
 log("[3] draft_has_mobile=" + raw.includes(mobile) + " draft_has_sms=" + raw.includes(sms) + " draft_has_captcha=" + raw.includes(cap) + " draft_len=" + raw.length + " restored_mobile=\"" + restored.contact.mobile + "\"");
 
 /* 4. duplicate 编号规则：预置号返回既有编号，新号首次 created、二次 duplicate 且编号不变 */
-const api = lib.createMockApi({ duplicateMobiles: [lib.DUPLICATE_MOBILE], rand: () => 0.5 });
+const api = lib.createMockApi({ duplicateMobiles: [lib.DUPLICATE_MOBILE] });
 const tokenFor = async (m) => (await api.fetchCaptcha(m)).captcha_token;
 const payloadFor = (m, token) => lib.buildPayload({ ...lib.EMPTY_FORM, contact: { ...lib.EMPTY_FORM.contact, mobile: m } }, {}, token);
 const presetToken = await tokenFor(lib.DUPLICATE_MOBILE);

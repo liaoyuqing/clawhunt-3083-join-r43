@@ -1,5 +1,5 @@
-// 确定性自检：确保基准日志存在（干净克隆里先跑一次 capture）→ 备份 → 再跑一次 capture → 归一化易变字段后逐行比对。
-// 运行：npm run determinism；打印 DETERMINISM_LINES / DETERMINISM_DIFFS，全等时追加 DETERMINISM_OK 并以 0 退出。
+// 确定性自检：确保基准日志存在（干净克隆里先跑一次 capture）→ 备份 → 再跑一次 capture → 去掉首列时间戳后逐字节比对。
+// 运行：npm run determinism；打印 DETERMINISM_LINES / DETERMINISM_DIFFS，末行 DETERMINISM_EXIT=0 表示两次运行完全一致。
 // 结果同时写入 docs/checks/determinism.txt，便于随仓库一起留证。
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -29,6 +29,7 @@ if (!existsSync(LOG)) {
   const first = capture();
   if (first.status !== 0 || !existsSync(LOG)) {
     say("BASELINE_FAILED exit=" + first.status);
+    say("DETERMINISM_EXIT=1");
     mkdirSync(dirname(OUT), { recursive: true });
     writeFileSync(OUT, lines.join("\n") + "\n", "utf8");
     process.exit(1);
@@ -41,19 +42,24 @@ const before = readFileSync(LOG, "utf8");
 const run = capture();
 if (run.status !== 0) {
   say("capture 重跑失败 exit=" + run.status);
+  say("DETERMINISM_EXIT=1");
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, lines.join("\n") + "\n", "utf8");
   process.exit(1);
 }
 const after = readFileSync(LOG, "utf8");
 
-/** 去掉行首 ISO 时间戳，并把 captcha 与申请编号这两种 mock 随机值归一化。 */
+/**
+ * 比对口径是「忽略首列 ISO 时间戳，其余逐字节相同」：申请编号与图形验证码串都由 VITE_DEMO_SEED（默认常量）
+ * 派生，不再归一化——一旦哪里偷偷恢复随机，这里会直接报出差异行。
+ * 手工复现：两次 `npm run shots` 后各取 docs/checks/ac-states.log，执行
+ * `Get-Content a.log | % { $_ -replace '^\[[^\]]+\] ', '' } | Set-Content a.norm`（b 同理）再 Compare-Object a.norm b.norm。
+ */
 function normalize(text) {
   return text
     .split("\n")
     .map((line) => line.replace(/^\[[0-9T:.\-Z]+\] /, ""))
-    .filter((line) => line.length > 0)
-    .map((line) => line.replace(/captcha=[A-Z0-9]{4}/g, "captcha=<X>").replace(/no="JN-\d{4}-\d{6}"/g, "no=<N>"));
+    .filter((line) => line.length > 0);
 }
 
 const a = normalize(before);
@@ -69,5 +75,6 @@ if (diffs.length > 0) {
 } else {
   say("DETERMINISM_OK");
 }
+say("DETERMINISM_EXIT=" + (process.exitCode ?? 0));
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, lines.join("\n") + "\n", "utf8");

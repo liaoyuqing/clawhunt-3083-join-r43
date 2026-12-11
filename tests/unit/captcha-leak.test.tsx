@@ -27,7 +27,7 @@ describe("图形码答案不进 DOM（可失败证据）", () => {
 
   it("JoinPage 走到第 3 步：页面 HTML 里没有当前图形码答案", async () => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(stub as unknown as CanvasRenderingContext2D);
-    const api = createMockApi({ rand: () => 0.5, uploadTickMs: 0 });
+    const api = createMockApi({ uploadTickMs: 0 });
     api.uploadBusinessPlan = async (_file, onProgress) => { onProgress(100); };
     const { container: el } = render(<JoinPage api={api as JoinApi} />);
     setText(el, "field-company_name", COMPANY);

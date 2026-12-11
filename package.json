@@ -13,8 +13,10 @@
     "shots": "node scripts/capture.mjs --out publish",
     "demo": "node scripts/demo.mjs --out publish",
     "determinism": "node scripts/determinism.mjs",
+    "determinism:demo": "node scripts/demo-determinism.mjs",
     "check:prod": "node scripts/prod-check.mjs",
-    "repro": "node scripts/repro.mjs"
+    "repro": "node scripts/repro.mjs",
+    "verify:remote": "node scripts/verify-remote.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "5.0.4",
