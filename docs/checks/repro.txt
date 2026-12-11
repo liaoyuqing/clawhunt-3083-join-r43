@@ -1,0 +1,55 @@
+$ npm run repro
+
+$ tsc -b   (4.6s)
+  first: 
+  last:  
+  exit:  0
+
+$ vitest run   (41.7s)
+  first: RUN  v3.2.4 E:/AI接单/Clawhunt-5/delivery/work/3083/join-app-r14
+  last:  at renderRootSync (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:26473:7) undefined
+  stat:  Test Files  13 passed (13)
+  stat:  Tests  106 passed (106)
+  stat:  Duration  39.80s (transform 10.95s, setup 14.01s, collect 112.00s, tests 10.00s, environment 14.37s, prepare 2.04s)
+  exit:  0
+
+$ demo   (3.5s)
+  first: [1] empty_form company=5 intent=4 contact=5 total=14
+  last:  DEMO_EXIT=0
+  stat:  [1] empty_form company=5 intent=4 contact=5 total=14
+  stat:  [1b] empty_form messages=["请填写企业名称","请选择产业方向","请选择企业规模","请选择成立年份","请填写企业简介","请至少选择一项意向类型","请填写预计工位数","请选择预计入驻月份","请选择了解渠道","请填写联系人姓名","请选择职务","请填写手机号","请填写短信验证码","请阅读并勾选隐私政策与个人信息处理授权"]
+  stat:  [2] intro_limit max=500 input_len=501 input_has_error=true can_advance=false counter="501 / 500" message="企业简介不超过 500 字（当前 501 字）"
+  stat:  [3] draft_has_mobile=false draft_has_sms=false draft_has_captcha=false draft_len=352 restored_mobile=""
+  stat:  [4] duplicate_preset status=duplicate no=JN-2026-004271 repeat_no=JN-2026-004271
+  stat:  [5] first_submit status=created no=JN-2026-550000
+  stat:  [6] repeat_submit status=duplicate no=JN-2026-550000 same_as_first=true
+  stat:  [7] utm {"utm_source":"test","utm_medium":"shot","utm_campaign":"ac1"} form_version=join-form/1.0.0
+  stat:  [8] intro_blocks_next_with_others_valid others_valid=true intro_len=501 can_advance=false error_intro="企业简介不超过 500 字（当前 501 字）"
+  stat:  [9] captcha_required_blocks_submit blocked=true submit_calls=0 code=CAPTCHA_REQUIRED ttl_seconds=300
+  stat:  [10] utm_payload_sanitized utm_payload_has_angle=false has_quote=false no_percent=true no_angle=true len=81 utm_source="imgsrcxonerroralert1" utm_campaign="abcdef"
+  stat:  [11] route_join route_join=true other="/join?x=1" join="/join?a=1" path="/join"
+  stat:  [12] route_keeps_query route_keeps_query=true join="/join?utm_source=test" other="/join?utm_source=test"
+  stat:  [13] draft_excludes_utm draft_excludes_utm=true draft_keys=14 has_utm=false has_mobile=false
+  stat:  [14] xss_static no_inner_html=true src_files=19 inner_html_hits=0
+  stat:  [15] free_text_limits contact_name_max=30 wechat_max=40 referral_note_max=200 over_limit_blocked=true
+  stat:  [16] proto_guard proto_polluted=false keys_blocked=3 restored_name=true
+  stat:  [17] control_chars control_blocked=true newline_allowed=true
+  stat:  [18] captcha_no_dom_answer dom_answer_absent=true aria_leak=0 fixed_only_in_dev=true
+  stat:  [19] countdown_gate disabled_at_60=true enabled_at_0=false label_at_60="60 秒后重新获取" label_at_0="获取短信验证码"
+  stat:  [20] upload_magic evil_pdf_blocked=true evil_upload_calls=0 error="文件内容不是有效的 PDF" accept_attr=".pdf,application/pdf" good_pdf_pass=true good_upload_calls=1
+  stat:  [summary] checks=21 failed=0
+  stat:  DEMO_EXIT=0
+  exit:  0
+
+$ build   (42.2s)
+  first: vite v7.1.12 building for production...
+  last:  - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+  exit:  0
+
+$ prod-check   (4.7s)
+  first: # dist/assets/*.js 与 dist/index.html 扫描（构建产物，不含 node_modules）
+  last:  PROD_BUILD_EXIT=0
+  stat:  PROD_BUILD_EXIT=0
+  exit:  0
+
+REPRO_EXIT=0

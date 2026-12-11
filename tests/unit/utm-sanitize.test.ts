@@ -49,6 +49,19 @@ describe("utm 白名单净化", () => {
     assertPayloadClean(payload.utm);
   });
 
+  it("含 % < 引号与空格的 hostile utm 被中性化，请求体字符串里不含 < 与 %", () => {
+    const hostile = "?utm_source=%3Cscript%3E&utm_medium=a%20b&utm_campaign=x%22y";
+    const utm = readUtm(hostile);
+    for (const value of Object.values(utm)) {
+      expect(/^[A-Za-z0-9._-]*$/.test(value as string)).toBe(true);
+      for (const ch of ["%", "<", ">", "\"", " "]) expect((value as string).includes(ch)).toBe(false);
+    }
+    const body = JSON.stringify(buildPayload(EMPTY_FORM, utm));
+    expect(body.includes("<")).toBe(false);
+    expect(body.includes("%")).toBe(false);
+    expect(body.includes("\\u003c")).toBe(false);
+  });
+
   it("页面把 readUtm 的净化结果原样放进请求体（净化只在读取时做一次）", () => {
     const utm = readUtm(HOSTILE);
     expect(buildPayload(EMPTY_FORM, utm).utm).toBe(utm);

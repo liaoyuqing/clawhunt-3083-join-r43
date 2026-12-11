@@ -1,87 +1,19 @@
 ﻿
  RUN  v3.2.4 E:/AI接单/Clawhunt-5/delivery/work/3083/join-app-r14
 
- ✓ tests/unit/mock-config.test.ts > mock 配置 > 未配置时用默认编号 53ms
- ✓ tests/unit/mock-config.test.ts > mock 配置 > 环境变量可覆盖（含首尾空格裁剪） 5ms
- ✓ tests/unit/mock-config.test.ts > mock 配置 > 空串回退默认编号 2ms
- ✓ tests/unit/captcha-canvas.test.tsx > 图形验证码 canvas 真绘制 > 按字符逐个 fillText，4 道干扰线，先清屏再铺底色 28ms
- ✓ tests/unit/captcha-canvas.test.tsx > 图形验证码 canvas 真绘制 > 换一个 code 重绘：fillText 参数随之改变，且每次重绘都不累积 4ms
- ✓ tests/unit/captcha-canvas.test.tsx > 图形验证码 canvas 真绘制 > 点一下画布会回调 onRefresh（换一张） 5ms
- ✓ tests/unit/draft-sanitize.test.ts > 草稿恢复的字段级校验 > 脏草稿：枚举外的产业/规模、越界工位数、非法年份都被丢弃 13ms
- ✓ tests/unit/draft-sanitize.test.ts > 草稿恢复的字段级校验 > 合法草稿原样恢复 1ms
- ✓ tests/unit/draft-sanitize.test.ts > 草稿恢复的字段级校验 > company_name 是对象或数字时丢弃，不污染表单 1ms
- ✓ tests/unit/draft-sanitize.test.ts > 原型污染与不可见字符 > 草稿里的 __proto__ 不会污染 Object.prototype，正常字段照常恢复 1ms
- ✓ tests/unit/draft-sanitize.test.ts > 原型污染与不可见字符 > company_name 含 NUL 控制字符时丢弃 0ms
- ✓ tests/unit/draft-sanitize.test.ts > 原型污染与不可见字符 > 简介保留换行，但丢弃 NUL 0ms
- ✓ tests/unit/utm-sanitize.test.ts > utm 白名单净化 > 恶意 utm_source 被剥成安全字符，不含 < > " ' & = ( ) 12ms
- ✓ tests/unit/utm-sanitize.test.ts > utm 白名单净化 > 超长 utm 参数被截到 64 字符 1ms
- ✓ tests/unit/utm-sanitize.test.ts > utm 白名单净化 > 净化后为空的参数被丢弃，不进入请求体 0ms
- ✓ tests/unit/utm-sanitize.test.ts > utm 白名单净化 > 提交请求体里的 utm 同样不含危险字符 1ms
- ✓ tests/unit/utm-sanitize.test.ts > utm 白名单净化 > 页面把 readUtm 的净化结果原样放进请求体（净化只在读取时做一次） 0ms
- ✓ tests/unit/validation.test.ts > 企业信息校验 > 必填项为空时逐字段给出提示 12ms
- ✓ tests/unit/validation.test.ts > 企业信息校验 > 统一社会信用代码选填，填了则要求 18 位 1ms
- ✓ tests/unit/validation.test.ts > 企业信息校验 > 成立年份早于 1900 或晚于今年时报错 0ms
- ✓ tests/unit/validation.test.ts > 企业信息校验 > 企业简介按 Unicode 码点计数 0ms
- ✓ tests/unit/validation.test.ts > 企业信息校验 > 企业简介恰好 500 字通过 0ms
- ✓ tests/unit/validation.test.ts > 企业信息校验 > 企业简介 501 字报错并带当前字数 1ms
- ✓ tests/unit/validation.test.ts > 企业信息校验 > 合法企业信息通过 0ms
- ✓ tests/unit/validation.test.ts > 需求意向校验 > 空表单报四项 0ms
- ✓ tests/unit/validation.test.ts > 需求意向校验 > 工位数超出 1..500 报错 0ms
- ✓ tests/unit/validation.test.ts > 联系人校验 > 手机号规则 0ms
- ✓ tests/unit/validation.test.ts > 联系人校验 > 图形验证码不区分大小写 0ms
- ✓ tests/unit/validation.test.ts > 联系人校验 > 未勾选授权报错 0ms
- ✓ tests/unit/validation.test.ts > 联系人校验 > 全部合法通过 0ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > readUtm 只取三个 utm 参数 1ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > utm 正常值原样保留（AC3 口径不被净化破坏） 0ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > utm 含换行等控制字符时被净化掉 0ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > utm 含尖括号与脚本片段时被净化掉 0ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > utm 超过 64 字符被截断 0ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > utm 净化后为空则该键不出现 1ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > buildPayload 把 utm 与业务字段一起装进请求体 0ms
- ✓ tests/unit/validation.test.ts > utm 与提交体 > 图形验证码取值可复现且不含易混字符 0ms
- ✓ tests/unit/validation.test.ts > 自由文本长度上限 > 联系人姓名 30 字通过、31 字拦截 0ms
- ✓ tests/unit/validation.test.ts > 自由文本长度上限 > 微信号 40 字符通过、41 字符拦截 0ms
- ✓ tests/unit/validation.test.ts > 自由文本长度上限 > 引荐说明 200 字通过、201 字拦截，且拦在提交前 0ms
- ✓ tests/unit/validation.test.ts > 不可见控制字符 > 企业名称含 NUL 时给出控制字符提示 0ms
- ✓ tests/unit/validation.test.ts > 不可见控制字符 > 联系人姓名含 BEL 时给出控制字符提示 0ms
- ✓ tests/unit/validation.test.ts > 不可见控制字符 > 企业简介允许换行，NUL 仍被拦 0ms
- ✓ tests/unit/mock-config.test.ts > mock 配置 > api.ts 的预置编号与配置一致 1039ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > pickStorable 序列化后不含 mobile 15ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > pickStorable 序列化后不含 sms_code 1ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > pickStorable 序列化后不含 captcha 0ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > pickStorable 序列化后不含 agreed 0ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > pickStorable 序列化后不含 business_plan 0ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > pickStorable 序列化后不含 utm 0ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > 全填状态下序列化同时不含手机号、短信验证码与附件名这些具体值 0ms
- ✓ tests/draft-whitelist.test.ts > 草稿白名单可失败断言 > 断言本身有牙齿：把手机号塞进白名单后该断言会失败 0ms
- ✓ tests/unit/draft.test.ts > 会话暂存白名单 > pickStorable 只返回白名单字段，不含手机号/验证码/图形码/附件/授权 15ms
- ✓ tests/unit/draft.test.ts > 会话暂存白名单 > 白名单与黑名单不重叠，且覆盖手机号/短信码/图形码/附件 3ms
- ✓ tests/unit/draft.test.ts > 会话暂存白名单 > saveDraft 写入 sessionStorage 的原始字符串里不出现手机号与短信验证码 1ms
- ✓ tests/unit/draft.test.ts > 会话暂存白名单 > loadDraft 合并后手机号/验证码/附件/授权保持为空 2ms
- ✓ tests/unit/draft.test.ts > 会话暂存白名单 > 即使存储被篡改塞入手机号，读取时也会被白名单挡掉 0ms
- ✓ tests/unit/draft.test.ts > 会话暂存白名单 > 带 utm 的完整表单：嵌套字段不丢，utm/手机号/验证码/附件都不进暂存 1ms
- ✓ tests/unit/draft.test.ts > 会话暂存白名单 > 损坏的 JSON 不抛异常，回落为空表单 0ms
- ✓ tests/unit/xss-text.test.tsx > 用户数据只走 React 文本节点（XSS） > 公司名里的 <img> 不会变成元素，只以纯文本呈现 27ms
- ✓ tests/unit/xss-text.test.tsx > 用户数据只走 React 文本节点（XSS） > 成功页的申请编号即使带标签也按文本渲染 25ms
- ✓ tests/unit/xss-text.test.tsx > 用户数据只走 React 文本节点（XSS） > src 全量源码里没有任何 innerHTML / dangerouslySetInnerHTML 4ms
- ✓ tests/unit/utm-store.test.tsx > 暂存与 utm 的存储边界 > 带恶意 utm 进页面，会话暂存里不出现 utm 原值 160ms
- ✓ tests/unit/utm-store.test.tsx > 暂存与 utm 的存储边界 > 页面提交的 utm 与 readUtm 的净化结果一致 1ms
- ✓ tests/unit/app-route.test.tsx > 入口路由 > resolveRoute 把任意路径归一到 /join 并保留 query 12ms
- ✓ tests/unit/app-route.test.tsx > 入口路由 > /join?utm_source=test 渲染三步表单，utm 参数保留在路由里 136ms
- ✓ tests/unit/app-route.test.tsx > 入口路由 > 其它路径渲染后被 replaceState 到 /join，表单仍可见 31ms
- ✓ tests/unit/app-route.test.tsx > 入口路由 > 根路径也归一到 /join 25ms
- ✓ tests/unit/captcha-leak.test.tsx > 图形码答案不进 DOM（可失败证据） > CaptchaBox code=AB12：innerHTML 不含答案、无 data-code、aria-label 不含答案 28ms
- ✓ tests/unit/join-page.test.tsx > 三步流程与每步校验 > 第 1 步必填项为空时无法进入第 2 步，出错字段下方显示提示 178ms
- ✓ tests/unit/join-page.test.tsx > 三步流程与每步校验 > 企业简介实时字数计数，500 字上限被拦截 80ms
- ✓ tests/unit/captcha-leak.test.tsx > 图形码答案不进 DOM（可失败证据） > JoinPage 走到第 3 步：页面 HTML 里没有当前图形码答案 476ms
- ✓ tests/unit/join-page.test.tsx > 三步流程与每步校验 > 简介第 501 字能真实输入（无 maxlength），计数变红、字段报错且不能进第 2 步 269ms
- ✓ tests/unit/join-page.test.tsx > 三步流程与每步校验 > 其余字段全合法、仅简介 501 字时，第 1 步依然进不了第 2 步 277ms
- ✓ tests/unit/join-page.test.tsx > 三步流程与每步校验 > 第 1 步填完才能进第 2 步；第 2 步校验通过才能进第 3 步；可逐级回退且内容保留 332ms
- ✓ tests/unit/join-page.test.tsx > 会话暂存 > 填写后 sessionStorage 里有企业信息，但没有手机号与验证码 33ms
- ✓ tests/unit/join-page.test.tsx > 会话暂存 > 刷新后企业信息仍在，手机号与验证码输入框为空 274ms
- ✓ tests/unit/join-page.test.tsx > 短信验证码 60 秒倒计时（假计时器，按截止时间戳） > 点击后按钮禁用，第 59 秒仍在禁用，第 60 秒解锁 50ms
- ✓ tests/unit/join-page.test.tsx > 短信验证码 60 秒倒计时（假计时器，按截止时间戳） > 切后台被节流（定时器只跑了几拍）后切回前台，按截止时间戳一次性重算剩余秒 43ms
- ✓ tests/unit/join-page.test.tsx > 短信验证码 60 秒倒计时（假计时器，按截止时间戳） > 倒计时期间再次点击发送不会重复调用接口 36ms
+ ✓ tests/unit/utm-sanitize.test.ts (6 tests) 46ms
+ ✓ tests/draft-whitelist.test.ts (8 tests) 38ms
+ ✓ tests/unit/draft-sanitize.test.ts (6 tests) 31ms
+ ✓ tests/unit/draft.test.ts (7 tests) 33ms
+ ✓ tests/unit/validation.test.ts (27 tests) 43ms
+ ✓ tests/unit/mock-config.test.ts (4 tests) 63ms
+ ✓ tests/unit/file-magic.test.ts (7 tests) 31ms
+ ✓ tests/unit/captcha-canvas.test.tsx (3 tests) 62ms
+ ✓ tests/unit/xss-text.test.tsx (3 tests) 101ms
+ ✓ tests/unit/utm-store.test.tsx (2 tests) 216ms
+ ✓ tests/unit/app-route.test.tsx (4 tests) 301ms
+ ✓ tests/unit/captcha-leak.test.tsx (2 tests) 882ms
+   ✓ 图形码答案不进 DOM（可失败证据） > JoinPage 走到第 3 步：页面 HTML 里没有当前图形码答案  833ms
 node.exe : stderr | tests/unit/join-page.test.tsx > 提交、utm 与 duplicate > 提交体带 utm_source=test，成功页显示 application_no 与 2 
 个工作日内联系文案
 At line:1 char:1
@@ -94,7 +26,7 @@ Error: Not implemented: window.scrollTo
     at module.exports (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17
 )
     at E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\Window.js:960:7
-    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:277:47)
+    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:278:47)
     at renderWithHooks (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:15486:1
 8)
     at updateFunctionComponent (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js
@@ -107,14 +39,12 @@ Error: Not implemented: window.scrollTo
     at renderRootSync (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:26473:7)
  undefined
 
- ✓ tests/unit/join-page.test.tsx > 提交、utm 与 duplicate > 提交体带 utm_source=test，成功页显示 application_no 与 2 个工作日内联系文案 356ms
- ✓ tests/unit/join-page.test.tsx > 提交、utm 与 duplicate > 地址栏 query 的三个 utm 键原样进请求体（query → payload 闭环） 308ms
 stderr | tests/unit/join-page.test.tsx > 提交、utm 与 duplicate > 接口返回 duplicate 时显示同一套已收到提示，并展示后端返回的原申请编号
 Error: Not implemented: window.scrollTo
     at module.exports (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17
 )
     at E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\Window.js:960:7
-    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:277:47)
+    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:278:47)
     at renderWithHooks (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:15486:1
 8)
     at updateFunctionComponent (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js
@@ -127,18 +57,12 @@ Error: Not implemented: window.scrollTo
     at renderRootSync (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:26473:7)
  undefined
 
- ✓ tests/unit/join-page.test.tsx > 提交、utm 与 duplicate > 接口返回 duplicate 时显示同一套已收到提示，并展示后端返回的原申请编号 287ms
- ✓ tests/unit/join-page.test.tsx > 提交、utm 与 duplicate > mock 对已有申请的手机号返回预置编号，同一手机号再次提交沿用第一次的编号 148ms
- ✓ tests/unit/join-page.test.tsx > 提交、utm 与 duplicate > 第 3 步校验未通过时不调用提交接口 251ms
- ✓ tests/unit/join-page.test.tsx > 图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号） > 没有令牌时提交被拦截，提交接口调用 0 次 350ms
- ✓ tests/unit/join-page.test.tsx > 图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号） > 令牌过期时提交被拦截，提交接口调用 0 次 40ms
- ✓ tests/unit/join-page.test.tsx > 图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号） > 令牌用过一次即作废：第二次提交不再带出可用令牌 39ms
 stderr | tests/unit/join-page.test.tsx > 图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号） > 正常提交返回 200，且请求体携带 captcha_token
 Error: Not implemented: window.scrollTo
     at module.exports (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17
 )
     at E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\Window.js:960:7
-    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:277:47)
+    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:278:47)
     at renderWithHooks (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:15486:1
 8)
     at updateFunctionComponent (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js
@@ -163,19 +87,14 @@ act(() => {
 
 This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link
 /wrap-tests-with-act
-    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:30:21)
+    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:32:21)
 
- ✓ tests/unit/join-page.test.tsx > 图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号） > 正常提交返回 200，且请求体携带 captcha_token 286ms
- ✓ tests/unit/join-page.test.tsx > 确认摘要与商业计划书上传 > 确认摘要显示脱敏手机号与企业信息 34ms
- ✓ tests/unit/join-page.test.tsx > 确认摘要与商业计划书上传 > PDF 上传显示进度条，可删除后重传 148ms
- ✓ tests/unit/join-page.test.tsx > 确认摘要与商业计划书上传 > 非 PDF 文件被拒绝并提示 21ms
- ✓ tests/unit/join-page.test.tsx > 图形验证码画布与输入校验 > 第 3 步渲染 canvas 画布，图形验证码留空时不能提交、也不调接口 236ms
 stderr | tests/unit/join-page.test.tsx > 图形验证码画布与输入校验 > 图形验证码不区分大小写：输入小写也能通过校验
 Error: Not implemented: window.scrollTo
     at module.exports (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17
 )
     at E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\jsdom\lib\jsdom\browser\Window.js:960:7
-    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:277:47)
+    at JoinPage (E:\AI接单\Clawhunt-5\delivery\work\3083\join-app-r14\src\JoinPage.tsx:278:47)
     at renderWithHooks (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:15486:1
 8)
     at updateFunctionComponent (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js
@@ -188,10 +107,22 @@ Error: Not implemented: window.scrollTo
     at renderRootSync (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:26473:7)
  undefined
 
- ✓ tests/unit/join-page.test.tsx > 图形验证码画布与输入校验 > 图形验证码不区分大小写：输入小写也能通过校验 323ms
+ ✓ tests/unit/join-page.test.tsx (27 tests) 7495ms
+   ✓ 三步流程与每步校验 > 简介第 501 字能真实输入（无 maxlength），计数变红、字段报错且不能进第 2 步  460ms
+   ✓ 三步流程与每步校验 > 其余字段全合法、仅简介 501 字时，第 1 步依然进不了第 2 步  387ms
+   ✓ 三步流程与每步校验 > 第 1 步填完才能进第 2 步；第 2 步校验通过才能进第 3 步；可逐级回退且内容保留  525ms
+   ✓ 会话暂存 > 刷新后企业信息仍在，手机号与验证码输入框为空  570ms
+   ✓ 提交、utm 与 duplicate > 提交体带 utm_source=test，成功页显示 application_no 与 2 个工作日内联系文案  667ms
+   ✓ 提交、utm 与 duplicate > 地址栏 query 的三个 utm 键原样进请求体（query → payload 闭环）  479ms
+   ✓ 提交、utm 与 duplicate > 接口返回 duplicate 时显示同一套已收到提示，并展示后端返回的原申请编号  474ms
+   ✓ 提交、utm 与 duplicate > 第 3 步校验未通过时不调用提交接口  426ms
+   ✓ 图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号） > 没有令牌时提交被拦截，提交接口调用 0 次  490ms
+   ✓ 图形验证码令牌契约（一次性 / TTL 5 分钟 / 绑定手机号） > 正常提交返回 200，且请求体携带 captcha_token  549ms
+   ✓ 图形验证码画布与输入校验 > 第 3 步渲染 canvas 画布，图形验证码留空时不能提交、也不调接口  461ms
+   ✓ 图形验证码画布与输入校验 > 图形验证码不区分大小写：输入小写也能通过校验  530ms
 
- Test Files  12 passed (12)
-      Tests  95 passed (95)
-   Start at  08:05:13
-   Duration  42.46s (transform 12.65s, setup 30.65s, collect 127.54s, tests 6.57s, environment 36.25s, prepare 2.01s)
+ Test Files  13 passed (13)
+      Tests  106 passed (106)
+   Start at  10:24:51
+   Duration  37.35s (transform 10.81s, setup 9.71s, collect 103.62s, tests 9.34s, environment 15.80s, prepare 2.07s)
 

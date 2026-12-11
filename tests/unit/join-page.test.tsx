@@ -498,6 +498,42 @@ describe("确认摘要与商业计划书上传", () => {
     await waitFor(() => expect(el.textContent).toContain("商业计划书仅支持 PDF 格式"));
     expect(el.querySelector("[data-testid=bp-attachment]")).toBeNull();
   });
+
+  it("改名成 .pdf 的网页内容被文件头校验拦下，上传接口调用 0 次", async () => {
+    const base = createMockApi({ uploadTickMs: 0 });
+    const uploadBusinessPlan = vi.fn<JoinApi["uploadBusinessPlan"]>(base.uploadBusinessPlan);
+    const api: JoinApi = { ...base, uploadBusinessPlan };
+    const { container: el } = renderPage({ api });
+    const evil = new File(["<!doctype html><script>alert(1)</script>"], "evil.pdf", { type: "application/pdf" });
+    fireEvent.change(byTestId(el, "bp-input"), { target: { files: [evil] } });
+    await waitFor(() => expect(el.textContent).toContain("文件内容不是有效的 PDF"));
+    expect(uploadBusinessPlan).toHaveBeenCalledTimes(0);
+    expect(el.querySelector("[data-testid=bp-attachment]")).toBeNull();
+  });
+
+  it("文件头为 %PDF- 的真 PDF 正常上传并推进到 100", async () => {
+    const base = createMockApi({ uploadTickMs: 0 });
+    const uploadBusinessPlan = vi.fn<JoinApi["uploadBusinessPlan"]>(base.uploadBusinessPlan);
+    const api: JoinApi = { ...base, uploadBusinessPlan };
+    const { container: el } = renderPage({ api });
+    const pdf = new File(["%PDF-1.7\n1 0 obj<<>>endobj\n%%EOF"], "plan.pdf", { type: "application/pdf" });
+    fireEvent.change(byTestId(el, "bp-input"), { target: { files: [pdf] } });
+    await waitFor(() => expect(byTestId(el, "bp-progress").getAttribute("data-percent")).toBe("100"), { timeout: 3000 });
+    expect(uploadBusinessPlan).toHaveBeenCalledTimes(1);
+    expect(byTestId(el, "bp-name").textContent).toBe("plan.pdf");
+  });
+
+  it("扩展名不是 PDF 的文件仍先按格式拒绝（回归），且带 accept 属性", async () => {
+    const base = createMockApi({ uploadTickMs: 0 });
+    const uploadBusinessPlan = vi.fn<JoinApi["uploadBusinessPlan"]>(base.uploadBusinessPlan);
+    const api: JoinApi = { ...base, uploadBusinessPlan };
+    const { container: el } = renderPage({ api });
+    const input = byTestId(el, "bp-input") as HTMLInputElement;
+    expect(input.getAttribute("accept")).toBe(".pdf,application/pdf");
+    fireEvent.change(input, { target: { files: [new File(["%PDF-1.7"], "notes.txt", { type: "text/plain" })] } });
+    await waitFor(() => expect(el.textContent).toContain("商业计划书仅支持 PDF 格式"));
+    expect(uploadBusinessPlan).toHaveBeenCalledTimes(0);
+  });
 });
 
 describe("图形验证码画布与输入校验", () => {

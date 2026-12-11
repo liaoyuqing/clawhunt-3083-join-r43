@@ -53,6 +53,25 @@ async function loadLib() {
 
 const lib = await loadLib();
 
+/** 上传校验的小模块：文件头魔数 + PDF 头判断，供 [20] 在 node 里跑（jsdom 与浏览器同语义）。 */
+async function loadMagicLib() {
+  const result = await build({
+    stdin: {
+      contents: [
+        "export { BP_MAGIC, readFileHead, uploadPdfFile, PDF_MAGIC_ERROR, PDF_TYPE_ERROR } from \"./src/lib/file-magic.ts\";",
+      ].join("\n"),
+      resolveDir: ROOT,
+      loader: "ts"
+    },
+    bundle: true,
+    format: "esm",
+    write: false,
+    platform: "node"
+  });
+  const code = result.outputFiles[0].text;
+  return import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
+}
+
 /** 把 StepContact 打成可渲染模块，供 [19] 在假时钟下断言按钮的门控（不真实等待）。 */
 async function loadCountdownGate() {
   const result = await build({
@@ -185,8 +204,11 @@ const hostileJson = JSON.stringify(hostilePayload.utm);
 const utmPayloadHasAngle = /[<>]/.test(hostileJson);
 const utmPayloadValues = Object.values(hostilePayload.utm).join("");
 const utmPayloadHasQuote = /["']/.test(utmPayloadValues);
+const utmPayloadHasPercent = utmPayloadValues.includes("%");
+const utmPayloadNoAngle = !/[<>]/.test(utmPayloadValues);
 log(
   "[10] utm_payload_sanitized utm_payload_has_angle=" + utmPayloadHasAngle + " has_quote=" + utmPayloadHasQuote +
+    " no_percent=" + !utmPayloadHasPercent + " no_angle=" + utmPayloadNoAngle +
     " len=" + hostileJson.length + " utm_source=\"" + hostileUtm.utm_source + "\" utm_campaign=\"" + hostileUtm.utm_campaign + "\""
 );
 /* 11. 入口路由：任意路径归一到 /join，query（含 utm）原样保留 */
@@ -295,6 +317,33 @@ const countdownOk = at60.disabled === true && at0.disabled === false && sending.
   && at60.label === "60 秒后重新获取" && at0.label === "获取短信验证码";
 log("[19] countdown_gate disabled_at_60=" + at60.disabled + " enabled_at_0=" + at0.disabled + " label_at_60=" + JSON.stringify(at60.label) + " label_at_0=" + JSON.stringify(at0.label));
 
+/* 20. 上传三重校验：MIME/扩展名 → 10 MB → 文件头 %PDF-。改名成 .pdf 的网页内容在文件头被拦下。 */
+const stepCompanySrc = readFileSync(resolve(ROOT, "src/components/StepCompany.tsx"), "utf8");
+const joinPageSrc = readFileSync(resolve(ROOT, "src/JoinPage.tsx"), "utf8");
+const magicLib = await loadMagicLib();
+const magicSrc = readFileSync(resolve(ROOT, "src/lib/file-magic.ts"), "utf8");
+const acceptAttr = (stepCompanySrc.match(/accept="([^"]+)"/) ?? [])[1] ?? "";
+/* 计数桩：量上传接口被调用了几次。改名成 .pdf 的网页内容必须一次都调不到上传接口 */
+const asPdf = (bytes, name) => {
+  const blob = new Blob([bytes]);
+  return { name, type: "application/pdf", size: blob.size, slice: (a, b) => blob.slice(a, b) };
+};
+let evilUploadCalls = 0;
+const evilOutcome = await magicLib.uploadPdfFile(asPdf("<!doctype html><script>alert(1)</script>", "evil.pdf"), 10 * 1024 * 1024, async () => {
+  evilUploadCalls += 1;
+});
+let goodUploadCalls = 0;
+const goodOutcome = await magicLib.uploadPdfFile(asPdf("%PDF-1.7 demo", "plan.pdf"), 10 * 1024 * 1024, async () => {
+  goodUploadCalls += 1;
+});
+const evilPdfBlocked = evilOutcome.ok === false && evilOutcome.error === magicLib.PDF_MAGIC_ERROR && evilUploadCalls === 0;
+const goodPdfPass = goodOutcome.ok === true && goodUploadCalls === 1;
+const uploadMagicOk = evilPdfBlocked && goodPdfPass && acceptAttr === ".pdf,application/pdf" && magicSrc.includes(magicLib.PDF_MAGIC_ERROR) && joinPageSrc.includes("uploadPdfFile");
+log(
+  "[20] upload_magic evil_pdf_blocked=" + evilPdfBlocked + " evil_upload_calls=" + evilUploadCalls +
+    " error=" + JSON.stringify(evilOutcome.error) + " accept_attr=" + JSON.stringify(acceptAttr) +
+    " good_pdf_pass=" + goodPdfPass + " good_upload_calls=" + goodUploadCalls
+);
 const expectations = [
   emptyAll.length >= 5,
   acceptedLen === 501 && Boolean(introError),
@@ -314,7 +363,9 @@ const expectations = [
   !protoPolluted && keysBlocked === 3,
   controlBlocked && newlineAllowed,
   domAnswerAbsent && uiAnswerAbsent && ariaLeak === 0 && fixedOnlyInDev,
-  countdownOk
+  countdownOk,
+  uploadMagicOk,
+  !utmPayloadHasPercent && utmPayloadNoAngle
 ];
 const failed = expectations.filter((ok) => !ok).length;
 log("[summary] checks=" + expectations.length + " failed=" + failed);

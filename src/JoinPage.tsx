@@ -11,6 +11,7 @@ import { buildPayload, CaptchaError, createMockApi, maskMobile, readUtm, type Ca
 import { clearDraft, loadDraft, saveDraft } from "./lib/draft";
 import { hasErrors, firstErrorOf, validateCompany, validateContact, validateIntent, BP_MAX_BYTES } from "./lib/validation";
 import { nextCaptchaCode } from "./lib/captcha-source";
+import { uploadPdfFile } from "./lib/file-magic";
 
 const { StepItem } = Steps;
 const STEP_TITLES = ["企业信息", "需求意向", "联系人确认"];
@@ -210,19 +211,19 @@ export function JoinPage({ api, initialForm, search }: JoinPageProps) {
 
   const pickFile = async (file: File) => {
     setFileError("");
-    const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-    if (!isPdf) {
-      setFileError("商业计划书仅支持 PDF 格式");
-      return;
-    }
-    if (file.size > BP_MAX_BYTES) {
-      setFileError("文件不能超过 10 MB");
-      return;
-    }
+    /* 三重校验（MIME/扩展名 → 10 MB → 文件头 %PDF-）集中在 uploadPdfFile 里；
+       任一不过 uploader 一次都不调用，错误文案原样交回页面 */
     setUploading(true);
     setUploadPercent(0);
     try {
-      await apiRef.current.uploadBusinessPlan(file, (pct) => setUploadPercent(pct));
+      const outcome = await uploadPdfFile(file, BP_MAX_BYTES, async (passed) => {
+        await apiRef.current.uploadBusinessPlan(passed as File, (pct) => setUploadPercent(pct));
+      });
+      if (!outcome.ok) {
+        setFileError(outcome.error ?? "上传失败，请重试");
+        setUploadPercent(0);
+        return;
+      }
       const attachment: AttachmentRef = { file_name: file.name, size_kb: Math.max(1, Math.round(file.size / 1024)) };
       setForm((f) => ({ ...f, business_plan: attachment }));
     } catch (err) {

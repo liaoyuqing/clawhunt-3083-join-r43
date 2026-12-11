@@ -28,9 +28,10 @@ npm run preview             # 预览构建产物，127.0.0.1:4318
 
 ```
 npm run typecheck           # tsc -b，0 错误
-npm test                    # Vitest + React Testing Library，95 用例 / 12 文件（含 sessionStorage 白名单与恢复校验、原型污染防护、控制字符拦截、utm 净化、图形码 canvas 绘制与「答案不进 DOM」、XSS 文本节点、自由文本上限）
+npm test                    # Vitest + React Testing Library，106 用例 / 13 文件（含 sessionStorage 白名单与恢复校验、原型污染防护、控制字符拦截、utm 净化、图形码 canvas 绘制与「答案不进 DOM」、XSS 文本节点、自由文本上限、PDF 文件头校验）
 npm run test:e2e            # Playwright 6 用例：三步并断言成功页、duplicate 分支、PDF 上传、假时钟走完 60 秒倒计时边界、移动端溢出、非 /join 入口归一
-npm run demo                # 纯 Node 离线跑核心逻辑（不启浏览器）19 条检查，输出 docs/checks/demo-output.txt，末行 DEMO_EXIT=0
+npm run demo                # 纯 Node 离线跑核心逻辑（不启浏览器）21 条检查，输出 docs/checks/demo-output.txt，末行 DEMO_EXIT=0
+npm run repro               # 一键复现：串行跑 tsc/vitest/demo/build/prod-check，逐条退出码写进 docs/checks/repro.txt，末行 REPRO_EXIT=0
 npm run check:prod          # 扫 dist 产物：不得含固定图形码分支与 data-code；CSP meta 存在、无内联 script；再起 vite preview 用 playwright 验首屏无违规，结果写 docs/checks/prod-build.txt
 npm run shots               # 重新生成 publish/docs/screenshots 截图与 publish/docs/checks/ac-states.log
 npm run determinism         # 两轮截图 + 状态日志归一化比对，DETERMINISM_DIFFS=0
@@ -48,9 +49,11 @@ src/lib/draft.ts            会话暂存白名单 / 读取 / 清除
 src/lib/captcha-source.ts   图形码取值：生产随机构图，仅开发态可用 VITE_CAPTCHA_FIXED 固定
 src/lib/api.ts              mock 接口与真实接口对接点（含 readUtm 白名单净化）
 src/lib/mock-config.ts      前端 mock 可覆盖配置（编号默认值 / 环境变量）
+src/lib/file-magic.ts        商业计划书三重校验：MIME/扩展名 → 10 MB → 文件头 %PDF-
 e2e/join-flow.spec.ts       Playwright 端到端用例
 scripts/capture.mjs         截图脚本（Playwright 起本地服务，仅监听回环地址）
-scripts/demo.mjs            离线确定性演示：校验、500 字上限拦截、暂存白名单、duplicate 编号规则、utm 净化
+scripts/demo.mjs            离线确定性演示：校验、500 字上限拦截、暂存白名单、duplicate 编号规则、utm 净化、PDF 文件头
+scripts/repro.mjs            一键复现：串行跑类型检查/单测/demo/构建/产物检查，把退出码写进 docs/checks/repro.txt
 docs/screenshots/           验收截图
 docs/checks/ac-states.log   截图脚本采集到的真实状态文本
 ```
@@ -127,5 +130,5 @@ utm 三个参数从落地页 URL 读取（`readUtm`：`[^A-Za-z0-9._-]` 全部�
 - 自由文本都有上限（企业名称 60 / 简介 500 / 联系人姓名 30 / 微信号 40 / 引荐说明 200 字），超限拦在提交前；从 sessionStorage 恢复草稿时逐字段校验类型与枚举，脏值丢弃回落空值。
 - 用户输入只经 React 文本节点渲染：全量 `src` 无 `innerHTML` / `dangerouslySetInnerHTML` / `insertAdjacentHTML`，`tests/unit/xss-text.test.tsx` 与 `scripts/demo.mjs` 的 `[14] xss_static` 双向断言。
 - 上传进度是 mock 分段回调（10/35/62/88/100），未接真实分片上传与断点续传。
-- 商业计划书只做前端类型与大小校验（PDF、≤10 MB），未做病毒扫描与内容审查。
+- 商业计划书做前端三重校验（MIME/扩展名 → ≤10 MB → 文件头必须是 `%PDF-`，见 `src/lib/file-magic.ts`），未做病毒扫描与内容审查；校验全在浏览器侧，换掉 `JoinApi` 接真实后端时服务端仍需自行校验。
 - 暂存只覆盖当前标签页（sessionStorage 语义），关标签即失效，符合需求「刷新后仍在」而非跨会话保留。

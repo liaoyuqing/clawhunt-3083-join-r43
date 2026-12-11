@@ -36,7 +36,7 @@ export function StepCompany(props: StepCompanyProps) {
         <input
           ref={fileRef}
           type="file"
-          accept="application/pdf,.pdf"
+          accept=".pdf,application/pdf"
           hidden
           data-testid="bp-input"
           onChange={(e) => {

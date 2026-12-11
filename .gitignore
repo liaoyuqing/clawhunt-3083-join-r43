@@ -17,3 +17,13 @@ BLOCKER.md
 ledgercheck/
 DISPATCH.md
 CRITERIA.md
+
+# 只交付成片：截图脚本只截这 7 张，docs/screenshots 下其它文件（历史遗留的 step1-company.png 等）不作为交付物推送
+docs/screenshots/*
+!docs/screenshots/step1-error.png
+!docs/screenshots/step1-filled.png
+!docs/screenshots/step2-intent.png
+!docs/screenshots/step3-contact.png
+!docs/screenshots/success.png
+!docs/screenshots/mobile-step1.png
+!docs/screenshots/duplicate.png
