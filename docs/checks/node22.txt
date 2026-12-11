@@ -1,0 +1,21 @@
+# Node 22 LTS 复现：npm ci + vitest run（发布树副本，无 node_modules）
+# 环境：Node v22.14.0 / npm 10.9.2（2026-12-11 20:11 +08:00）
+# 做法：把交付树复制到空目录（等价于 codeload 解包、不含 node_modules），只装 lockfile 锁定的依赖。
+
+$ node -v
+v22.14.0
+$ npm -v
+10.9.2
+
+$ npm ci --no-audit --no-fund
+added 224 packages in 34s
+  exit: 0
+
+$ npx vitest run
+ Test Files  15 passed (15)
+      Tests  115 passed (115)
+   Start at  20:11:46
+   Duration  54.34s (transform 10.95s, setup 16.32s, collect 178.73s, tests 14.42s, environment 37.08s, prepare 7.49s)
+  exit: 0
+
+NODE22_EXIT=0

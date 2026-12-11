@@ -63,9 +63,13 @@ const GIT = gitBin();
 function lsRemote(owner, repo, ref) {
   const url = "https://github.com/" + owner + "/" + repo;
   const args = ref ? ["ls-remote", url, ref] : ["ls-remote", url];
-  const r = spawnSync(GIT, args, { encoding: "utf8" });
-  if (r.error || r.status !== 0) return "";
-  return r.stdout || "";
+  // GitHub 连接偶发 reset/超时：重试 3 次，每次间隔 2s；全失败才放弃（脚本降级，不影响 tar 核验）。
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const r = spawnSync(GIT, args, { encoding: "utf8", timeout: 60000 });
+    if (!r.error && r.status === 0) return r.stdout || "";
+    if (attempt < 3) spawnSync(process.execPath, ["-e", "setTimeout(()=>{},2000)"], { encoding: "utf8" });
+  }
+  return "";
 }
 function resolveFullSha(owner, repo, ref) {
   if (/^[0-9a-f]{40}$/.test(ref)) return ref;

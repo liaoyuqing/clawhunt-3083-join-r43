@@ -1,15 +1,15 @@
-REMOTE_URL=https://codeload.github.com/liaoyuqing/clawhunt-3083-join-r43/tar.gz/main
+REMOTE_URL=https://codeload.github.com/liaoyuqing/clawhunt-3083-join-r43/tar.gz/dbf2cb4f
 REMOTE_HTTP=200
-REMOTE_BASELINE_REF=main (resolved cbdba9ce) 基准：交付正文里的短 sha 取包 URL
-REMOTE_SHORT_SHA=cbdba9ce REMOTE_FULL_SHA=cbdba9ce323d153c5b68d3a87d6e7846ee328140
-REMOTE_TAR_BYTES=834549
-REMOTE_SHA256=ebddf97053b5a6ac85866d4ee3ed190a308f53d066a81e5a7855a944c8b4c78d
-REMOTE_FILES=72 REMOTE_BYTES=1149468
-REMOTE_SPLIT src=20 tests=18 e2e=1 scripts=7 screenshots=8 checks=7 root=11
+REMOTE_BASELINE_REF=dbf2cb4f (resolved dbf2cb4f) 基准：交付正文里的短 sha 取包 URL
+REMOTE_SHORT_SHA=dbf2cb4f REMOTE_FULL_SHA=dbf2cb4f0aa9b708f77db7171a3779b917c6a848
+REMOTE_TAR_BYTES=735239
+REMOTE_SHA256=335cec1ee04b6d5ef84f79ac0412a4fc3ed40c1dfd58d0574e3f3a14215aa47a
+REMOTE_FILES=73 REMOTE_BYTES=1069432
+REMOTE_SPLIT src=20 tests=18 e2e=1 scripts=7 screenshots=7 checks=8 root=12
 REMOTE_GITDIRS=0 REMOTE_ENV_LEAKS=0
-REMOTE_ROOT_PREFIX=clawhunt-3083-join-r43-main/
-REMOTE_REF main=main tar_bytes=834549 tree_matches_base=true
-REMOTE_REF short-sha=cbdba9ce tar_bytes=834499 tree_matches_base=true
-REMOTE_REF full-sha=cbdba9ce323d153c5b68d3a87d6e7846ee328140 tar_bytes=834653 tree_matches_base=true
-TREE_MATCH=True files=72
+REMOTE_ROOT_PREFIX=clawhunt-3083-join-r43-dbf2cb4f/
+REMOTE_REF main=main tar_bytes=735205 tree_matches_base=true
+REMOTE_REF short-sha=dbf2cb4f tar_bytes=735239 tree_matches_base=true
+REMOTE_REF full-sha=dbf2cb4f0aa9b708f77db7171a3779b917c6a848 tar_bytes=735346 tree_matches_base=true
+TREE_MATCH=True files=73
 REMOTE_EXIT=0

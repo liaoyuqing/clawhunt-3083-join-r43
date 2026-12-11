@@ -1,19 +1,19 @@
 $ npm run repro
 
-$ tsc -b   (7.6s)
+$ tsc -b   (7.9s)
   first: 
   last:  
   exit:  0
 
-$ vitest run   (62.4s)
+$ vitest run   (60.0s)
   first: RUN  v3.2.4 .
   last:  stderr | tests/unit/join-page.test.tsx > 图形验证码画布与输入校验 > 图形验证码不区分大小写：输入小写也能通过校验
   stat:  Test Files  15 passed (15)
   stat:  Tests  115 passed (115)
-  stat:  Duration  60.39s (transform 16.40s, setup 23.16s, collect 211.59s, tests 14.86s, environment 42.69s, prepare 6.97s)
+  stat:  Duration  57.48s (transform 16.98s, setup 22.67s, collect 191.47s, tests 16.01s, environment 46.87s, prepare 7.91s)
   exit:  0
 
-$ demo   (6.5s)
+$ demo   (7.2s)
   first: [1] empty_form company=5 intent=4 contact=5 total=14
   last:  DEMO_EXIT=0
   stat:  [1] empty_form company=5 intent=4 contact=5 total=14
@@ -43,17 +43,17 @@ $ demo   (6.5s)
   stat:  DEMO_EXIT=0
   exit:  0
 
-$ demo-determinism   (10.7s)
+$ demo-determinism   (13.5s)
   first: DEMO_DETERMINISM_LINES=25 DEMO_DETERMINISM_DIFFS=0
   last:  DEMO_DETERMINISM_EXIT=0
   exit:  0
 
-$ build   (56.9s)
+$ build   (59.3s)
   first: vite v7.1.12 building for production...
   last:  - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
   exit:  0
 
-$ prod-check   (4.9s)
+$ prod-check   (6.0s)
   first: # dist/assets/*.js 与 dist/index.html 扫描（构建产物，不含 node_modules）
   last:  PROD_BUILD_EXIT=0
   stat:  PROD_BUILD_EXIT=0
