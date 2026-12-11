@@ -1,0 +1,14 @@
+# dist/assets/*.js 与 dist/index.html 扫描（构建产物，不含 node_modules）
+$ npm run build && npm run check:prod
+收扫文件: 1 个 js（dist/assets）
+VITE_CAPTCHA_FIXED 命中: 0
+data-code 命中: 0
+FIXED_CAPTCHA_MIN_LENGTH 命中: 0
+字面量 TEST 命中（仅说明可能性，不计入判定）: 0
+iframe/object/embed 命中: 0
+createObjectURL 命中: 0
+csp meta: present inline_script_hits=0 external_script_tags=1
+csp policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+preview: http://127.0.0.1:4322/ ready=true served_has_csp=true module_scripts=1 form_rendered=true entry_route=/join csp_violations=0 console_errors=0
+结论: 生产包不含固定图形码分支与 data-code 钩子，CSP 已注入且首屏脚本正常执行
+PROD_BUILD_EXIT=0

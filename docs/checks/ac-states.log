@@ -1,0 +1,10 @@
+[2026-12-10T23:59:44.045Z] dev server http://127.0.0.1:4320 ready=true
+[2026-12-10T23:59:46.202Z] step1 error banner="请填写企业名称" hints=["请填写企业名称","请选择产业方向","请选择企业规模","请选择成立年份","请填写企业简介\n0 / 500"]
+[2026-12-10T23:59:47.725Z] step1 counter="32 / 500" bp=business-plan.pdf percent=100
+[2026-12-10T23:59:47.825Z] step2 visible title="第 2 步 需求意向"
+[2026-12-10T23:59:48.433Z] step3 sms="60 秒后重新获取" draft_has_mobile=false draft_has_sms=false draft_len=411
+[2026-12-10T23:59:48.571Z] captcha=TEST summary="企业信息 游隼数据科技有限公司 · 数字经济 · 50-199 人 · 2016 年成立 商业计划书：business-plan.pdf 需求意向 办公工位 · 预计 18 个工位 · 2026-12 入驻 · 渠道：会员推荐 联系人 林知远（创始人 / 合伙人）· 138****8000"
+[2026-12-10T23:59:48.652Z] success no="JN-2026-321352" sla="招商顾问将在 2 个工作日内联系您"
+[2026-12-10T23:59:48.653Z] success page status=created no="JN-2026-321352" utm={"utm_source":"test","utm_medium":"shot","utm_campaign":"ac1"}
+[2026-12-10T23:59:49.684Z] mobile viewport=390x844 horizontal_overflow_px=0 stepsbar_overflow_px=0 stepsbar_right=360
+[2026-12-10T23:59:52.407Z] duplicate status=duplicate no="JN-2026-004271" title="您的入会申请已收到，无需重复提交"

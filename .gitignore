@@ -1,0 +1,19 @@
+node_modules/
+node_modules_old_npm/
+dist/
+test-results/
+playwright-report/
+docs/checks/playwright-report.json
+*.local
+.DS_Store
+
+# 非交付物：需求原文、账号信息、复核结论、证据台账一律不入公开仓库
+REQUIREMENT.md
+REQUIREMENT.json
+session-id.txt
+assets.json
+REVIEW*.md
+BLOCKER.md
+ledgercheck/
+DISPATCH.md
+CRITERIA.md

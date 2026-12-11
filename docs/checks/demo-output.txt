@@ -1,0 +1,22 @@
+[1] empty_form company=5 intent=4 contact=5 total=14
+[1b] empty_form messages=["请填写企业名称","请选择产业方向","请选择企业规模","请选择成立年份","请填写企业简介","请至少选择一项意向类型","请填写预计工位数","请选择预计入驻月份","请选择了解渠道","请填写联系人姓名","请选择职务","请填写手机号","请填写短信验证码","请阅读并勾选隐私政策与个人信息处理授权"]
+[2] intro_limit max=500 input_len=501 input_has_error=true can_advance=false counter="501 / 500" message="企业简介不超过 500 字（当前 501 字）"
+[3] draft_has_mobile=false draft_has_sms=false draft_has_captcha=false draft_len=352 restored_mobile=""
+[4] duplicate_preset status=duplicate no=JN-2026-004271 repeat_no=JN-2026-004271
+[5] first_submit status=created no=JN-2026-550000
+[6] repeat_submit status=duplicate no=JN-2026-550000 same_as_first=true
+[7] utm {"utm_source":"test","utm_medium":"shot","utm_campaign":"ac1"} form_version=join-form/1.0.0
+[8] intro_blocks_next_with_others_valid others_valid=true intro_len=501 can_advance=false error_intro="企业简介不超过 500 字（当前 501 字）"
+[9] captcha_required_blocks_submit blocked=true submit_calls=0 code=CAPTCHA_REQUIRED ttl_seconds=300
+[10] utm_payload_sanitized utm_payload_has_angle=false has_quote=false len=81 utm_source="imgsrcxonerroralert1" utm_campaign="abcdef"
+[11] route_join route_join=true other="/join?x=1" join="/join?a=1" path="/join"
+[12] route_keeps_query route_keeps_query=true join="/join?utm_source=test" other="/join?utm_source=test"
+[13] draft_excludes_utm draft_excludes_utm=true draft_keys=14 has_utm=false has_mobile=false
+[14] xss_static no_inner_html=true src_files=18 inner_html_hits=0
+[15] free_text_limits contact_name_max=30 wechat_max=40 referral_note_max=200 over_limit_blocked=true
+[16] proto_guard proto_polluted=false keys_blocked=3 restored_name=true
+[17] control_chars control_blocked=true newline_allowed=true
+[18] captcha_no_dom_answer dom_answer_absent=true aria_leak=0 fixed_only_in_dev=true
+[19] countdown_gate disabled_at_60=true enabled_at_0=false label_at_60="60 秒后重新获取" label_at_0="获取短信验证码"
+[summary] checks=19 failed=0
+DEMO_EXIT=0
