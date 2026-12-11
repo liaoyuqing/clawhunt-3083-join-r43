@@ -1,19 +1,19 @@
 $ npm run repro
 
-$ tsc -b   (4.6s)
+$ tsc -b   (4.7s)
   first: 
   last:  
   exit:  0
 
-$ vitest run   (41.7s)
+$ vitest run   (41.6s)
   first: RUN  v3.2.4 E:/AI接单/Clawhunt-5/delivery/work/3083/join-app-r14
   last:  at renderRootSync (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:26473:7) undefined
-  stat:  Test Files  13 passed (13)
-  stat:  Tests  106 passed (106)
-  stat:  Duration  39.80s (transform 10.95s, setup 14.01s, collect 112.00s, tests 10.00s, environment 14.37s, prepare 2.04s)
+  stat:  Test Files  15 passed (15)
+  stat:  Tests  115 passed (115)
+  stat:  Duration  39.45s (transform 13.14s, setup 14.47s, collect 129.64s, tests 11.49s, environment 22.42s, prepare 3.46s)
   exit:  0
 
-$ demo   (3.5s)
+$ demo   (3.8s)
   first: [1] empty_form company=5 intent=4 contact=5 total=14
   last:  DEMO_EXIT=0
   stat:  [1] empty_form company=5 intent=4 contact=5 total=14
@@ -21,8 +21,8 @@ $ demo   (3.5s)
   stat:  [2] intro_limit max=500 input_len=501 input_has_error=true can_advance=false counter="501 / 500" message="企业简介不超过 500 字（当前 501 字）"
   stat:  [3] draft_has_mobile=false draft_has_sms=false draft_has_captcha=false draft_len=352 restored_mobile=""
   stat:  [4] duplicate_preset status=duplicate no=JN-2026-004271 repeat_no=JN-2026-004271
-  stat:  [5] first_submit status=created no=JN-2026-550000
-  stat:  [6] repeat_submit status=duplicate no=JN-2026-550000 same_as_first=true
+  stat:  [5] first_submit status=created no=JN-2026-938764
+  stat:  [6] repeat_submit status=duplicate no=JN-2026-938764 same_as_first=true
   stat:  [7] utm {"utm_source":"test","utm_medium":"shot","utm_campaign":"ac1"} form_version=join-form/1.0.0
   stat:  [8] intro_blocks_next_with_others_valid others_valid=true intro_len=501 can_advance=false error_intro="企业简介不超过 500 字（当前 501 字）"
   stat:  [9] captcha_required_blocks_submit blocked=true submit_calls=0 code=CAPTCHA_REQUIRED ttl_seconds=300
@@ -41,12 +41,17 @@ $ demo   (3.5s)
   stat:  DEMO_EXIT=0
   exit:  0
 
-$ build   (42.2s)
+$ demo-determinism   (8.0s)
+  first: DEMO_DETERMINISM_LINES=23 DEMO_DETERMINISM_DIFFS=0
+  last:  DEMO_DETERMINISM_EXIT=0
+  exit:  0
+
+$ build   (48.6s)
   first: vite v7.1.12 building for production...
   last:  - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
   exit:  0
 
-$ prod-check   (4.7s)
+$ prod-check   (4.6s)
   first: # dist/assets/*.js 与 dist/index.html 扫描（构建产物，不含 node_modules）
   last:  PROD_BUILD_EXIT=0
   stat:  PROD_BUILD_EXIT=0

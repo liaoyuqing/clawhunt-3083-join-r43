@@ -1,0 +1,440 @@
+{
+  "config": {
+    "argv": [
+      "E:\\node-v26\\node.exe",
+      "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\playwright.config.ts",
+    "rootDir": "E:/AI接单/Clawhunt-5/delivery/work/3083/join-app-r14/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/AI接单/Clawhunt-5/delivery/work/3083/join-app-r14/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "E:/AI接单/Clawhunt-5/delivery/work/3083/join-app-r14/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\e2e",
+        "snapshotDir": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4319",
+          "trace": "off",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/checks/playwright-report.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --port 4319",
+      "env": {
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "APPDATA": "C:\\Users\\Administrator\\AppData\\Roaming",
+        "BASEARGS": "-3.12",
+        "BASEPY": "py",
+        "BILLION_CONTEXT_ATTACH": "http://127.0.0.1:18999",
+        "COLOR": "0",
+        "CommonProgramFiles": "C:\\Program Files\\Common Files",
+        "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+        "CommonProgramW6432": "C:\\Program Files\\Common Files",
+        "COMPUTERNAME": "WIN-CSK7PM8R800",
+        "ComSpec": "C:\\WINDOWS\\system32\\cmd.exe",
+        "COREPACK_ENABLE_DOWNLOAD_PROMPT": "1",
+        "COREPACK_ROOT": "E:\\nodejs\\node_modules\\corepack",
+        "CUDA_PATH_V12_1": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1",
+        "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+        "DSH_HOME": "D:\\ai\\dsh\\home",
+        "DSH_INSTALL_DIR": "E:\\deepseek-harness\\deepseek-harness\\apps\\cli",
+        "DSH_NODE_EXECUTABLE": "E:\\node-v26\\node.exe",
+        "DSH_PROFILE": "web",
+        "DSH_PROFILE_DIR": "D:\\ai\\dsh\\home\\profiles\\web",
+        "DSH_SESSION_ID": "02833762-778b-4f40-a522-7bde2f045bc1",
+        "DSH_SHELL": "1",
+        "DSH_WEB_URL": "http://127.0.0.1:3080",
+        "EDITOR": "C:\\WINDOWS\\notepad.exe",
+        "EFC_36732_1592913036": "1",
+        "EFC_36732_4126798990": "1",
+        "GIT_PAGER": "cat",
+        "HERMES_GIT_BASH_PATH": "E:\\Git\\bin\\bash.exe",
+        "HERMES_HOME": "C:\\Users\\Administrator\\.hermes",
+        "HF_ENDPOINT": "https://hf-mirror.com",
+        "HF_HOME": "D:\\hindsight-stack\\hf-cache",
+        "HOME": "C:\\Users\\Administrator",
+        "HOMEDRIVE": "C:",
+        "HOMEPATH": "\\Users\\Administrator",
+        "INIT_CWD": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14",
+        "JAVA_HOME": "D:\\dev\\jdk-17.0.20+8",
+        "LAUNCHER": "E:\\deepseek-harness\\deepseek-harness\\start-dsh-webview.py",
+        "LOCALAPPDATA": "C:\\Users\\Administrator\\AppData\\Local",
+        "LOGONSERVER": "\\\\WIN-CSK7PM8R800",
+        "MAVEN_HOME": "D:\\dev\\apache-maven-3.9.11",
+        "NODE": "E:\\node-v26\\node.exe",
+        "NODEBIN": "E:\\node-v26\\",
+        "NODE_OPTIONS": " --max-old-space-size=16384",
+        "NO_COLOR": "1",
+        "npm_command": "exec",
+        "npm_config_cache": "D:\\ai\\dsh\\npm-cache",
+        "npm_config_fetch_retries": "5",
+        "npm_config_fetch_timeout": "120000",
+        "npm_config_globalconfig": "D:\\ai\\dsh\\npm-global\\etc\\npmrc",
+        "npm_config_global_prefix": "D:\\ai\\dsh\\npm-global",
+        "npm_config_init_module": "C:\\Users\\Administrator\\.npm-init.js",
+        "npm_config_local_prefix": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14",
+        "npm_config_node_gyp": "C:\\Users\\Administrator\\AppData\\Local\\node\\corepack\\v1\\pnpm\\11.28.5\\dist\\node_modules\\node-gyp\\bin\\node-gyp.js",
+        "npm_config_noproxy": "",
+        "npm_config_npm_version": "11.20.0",
+        "npm_config_prefix": "D:\\ai\\dsh\\npm-global",
+        "npm_config_registry": "https://registry.npmmirror.com/",
+        "npm_config_userconfig": "C:\\Users\\Administrator\\.npmrc",
+        "npm_config_user_agent": "pnpm/11.28.5 npm/? node/v26.13.1 win32 x64",
+        "npm_execpath": "E:\\node-v26\\node_modules\\npm\\bin\\npm-cli.js",
+        "npm_lifecycle_event": "npx",
+        "npm_lifecycle_script": "playwright",
+        "npm_node_execpath": "E:\\node-v26\\node.exe",
+        "npm_package_engines_node": "^24.22.3 || >=26.13.1",
+        "npm_package_json": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\package.json",
+        "npm_package_name": "join-app-3083",
+        "npm_package_version": "1.0.0",
+        "NUMBER_OF_PROCESSORS": "32",
+        "OneDrive": "C:\\Users\\Administrator\\OneDrive",
+        "OS": "Windows_NT",
+        "PAGER": "cat",
+        "Path": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\node_modules\\.bin;E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\join-app-r14\\node_modules\\.bin;E:\\AI接单\\Clawhunt-5\\delivery\\work\\3083\\node_modules\\.bin;E:\\AI接单\\Clawhunt-5\\delivery\\work\\node_modules\\.bin;E:\\AI接单\\Clawhunt-5\\delivery\\node_modules\\.bin;E:\\AI接单\\Clawhunt-5\\node_modules\\.bin;E:\\AI接单\\node_modules\\.bin;E:\\node_modules\\.bin;E:\\node-v26\\node_modules\\npm\\node_modules\\@npmcli\\run-script\\lib\\node-gyp-bin;E:\\deepseek-harness\\deepseek-harness\\node_modules\\.bin;C:\\Users\\Administrator\\AppData\\Local\\node\\corepack\\v1\\pnpm\\11.28.5\\dist\\node-gyp-bin;E:\\deepseek-harness\\deepseek-harness\\node_modules\\.bin;E:\\node-v26\\;;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\dotnet\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;E:\\Git\\cmd;E:\\nodejs\\;C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2026.1.1\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\NvDLISR;E:\\微信web开发者工具;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;D:\\vivo办公套件\\pcsuite\\;C:\\Program Files\\k6\\;C:\\Program Files\\Redis\\;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\WSL\\;D:\\ai\\codegraph;E:\\deepseek-harness\\desktop\\resources\\runtime\\cli\\bin;C:\\Users\\Administrator\\.local\\bin;D:\\ai\\dsh\\bin;C:\\Users\\Administrator\\.venvs\\hf-bgm\\Scripts;E:\\my_project\\视频仓库\\sentrysearch\\vendor\\ffmpeg;D:\\dev\\jdk-17.0.20+8\\bin;D:\\dev\\apache-maven-3.9.11\\bin;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\bin;C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.1\\libnvvp;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\dotnet\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;E:\\Git\\cmd;E:\\nodejs\\;C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR;C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2026.1.1\\;E:\\ClaudeCodeHaha\\Claude Code Haha\\resources\\app.asar.unpacked\\src-tauri\\binaries;C:\\Users\\Administrator\\.dotnet\\tools;D:\\hindsight-stack\\uv\\bin;C:\\Users\\Administrator\\.lmstudio\\bin;E:\\TRAE SOLO CN\\resources\\app\\bin;D:\\ai\\dsh\\npm-global;E:\\deepseek-harness\\.cli-tools\\npm-global;C:\\Users\\Administrator\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\c98c5042338ed152c6f10ecd8591889f\\node;C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WindowsApps;D:\\PowerToys\\DSCModules\\;D:\\PowerToys\\bin\\;C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Packages\\oschwartz10612.Poppler_Microsoft.Winget.Source_8wekyb3d8bbwe\\poppler-26.09.0\\Library\\bin;C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ezwinports.make_Microsoft.Winget.Source_8wekyb3d8bbwe\\bin;",
+        "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JSE;.WSF;.WSH;.MSC;.CPL",
+        "pnpm_config_verify_deps_before_run": "false",
+        "PNPM_SCRIPT_SRC_DIR": "E:\\deepseek-harness\\deepseek-harness",
+        "PROCESSOR_ARCHITECTURE": "AMD64",
+        "PROCESSOR_IDENTIFIER": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "PROCESSOR_LEVEL": "6",
+        "PROCESSOR_REVISION": "b701",
+        "ProgramData": "C:\\ProgramData",
+        "ProgramFiles": "C:\\Program Files",
+        "ProgramFiles(x86)": "C:\\Program Files (x86)",
+        "ProgramW6432": "C:\\Program Files",
+        "PROMPT": "$P$G",
+        "PSModulePath": "C:\\Users\\Administrator\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules",
+        "PUBLIC": "C:\\Users\\Public",
+        "PY": "E:\\deepseek-harness\\deepseek-harness\\..\\.venv-dsh-webview\\Scripts\\python.exe",
+        "ROOT": "E:\\deepseek-harness\\deepseek-harness\\",
+        "SESSIONNAME": "Console",
+        "SystemDrive": "C:",
+        "SystemRoot": "C:\\WINDOWS",
+        "TEMP": "E:\\Temp",
+        "TMP": "E:\\Temp",
+        "USERDOMAIN": "WIN-CSK7PM8R800",
+        "USERDOMAIN_ROAMINGPROFILE": "WIN-CSK7PM8R800",
+        "USERNAME": "Administrator",
+        "USERPROFILE": "C:\\Users\\Administrator",
+        "UV_CACHE_DIR": "D:\\hindsight-stack\\uv\\cache",
+        "UV_PYTHON_INSTALL_DIR": "D:\\hindsight-stack\\uv\\python",
+        "UV_THREADPOOL_SIZE": "16",
+        "UV_TOOL_BIN_DIR": "D:\\hindsight-stack\\uv\\bin",
+        "UV_TOOL_DIR": "D:\\hindsight-stack\\uv\\tools",
+        "VENV": "E:\\deepseek-harness\\deepseek-harness\\..\\.venv-dsh-webview",
+        "VIPSHOME": "\\\\?\\E:\\deepseek-harness\\deepseek-harness\\node_modules\\.pnpm\\@img+sharp-win32-x64@0.35.5\\node_modules\\@img\\sharp-win32-x64",
+        "windir": "C:\\WINDOWS",
+        "ZES_ENABLE_SYSMAN": "1",
+        "{A4ACE9DC-7603-473C-A638-67046E4BAA91}": "http://by.jkd360.com/",
+        "VITE_CAPTCHA_FIXED": "TEST"
+      },
+      "url": "http://127.0.0.1:4319/join",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "stdout": "ignore",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "join-flow.spec.ts",
+      "file": "join-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "三步表单走完并提交成功，sessionStorage 不含手机号与验证码",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T03:26:04.619Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3be5fe4ba32884e2175a-a6453e7125f094835ef8",
+          "file": "join-flow.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "已存在申请的手机号再提交，走同一套已收到提示",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3776,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T03:26:09.544Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3be5fe4ba32884e2175a-442aed970cd370259bc3",
+          "file": "join-flow.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "商业计划书 PDF 上传显示进度并可删除重传",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T03:26:13.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3be5fe4ba32884e2175a-75ed8dc633cb4cc5c463",
+          "file": "join-flow.spec.ts",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "短信验证码按钮在假时钟下走完 59 秒 / 60 秒边界",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3224,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T03:26:16.634Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3be5fe4ba32884e2175a-7a8b5dbb401065e8424c",
+          "file": "join-flow.spec.ts",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "title": "移动端 390x844 三步均无横向溢出，步骤指示器互不压叠",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3233,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[mobile] overflow_steps=3 max_overflow_px=0 max_stepsbar_overflow_px=0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T03:26:19.872Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3be5fe4ba32884e2175a-4450fee270a85f00665b",
+          "file": "join-flow.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "非 /join 路径进入后被 replaceState 到 /join，query 原样保留",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T03:26:23.117Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3be5fe4ba32884e2175a-e2af08060a2488f6c924",
+          "file": "join-flow.spec.ts",
+          "line": 241,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T03:26:02.128Z",
+    "duration": 24373.429,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
