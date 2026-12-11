@@ -21,21 +21,25 @@ npm run preview             # 预览构建产物，127.0.0.1:4318
 ```
 
 不联网也能核对的部分：`docs/checks/*.log`（提交那次实跑的原始输出）、`docs/screenshots/*.png`、
-源码与测试文件本身，打开即可逐条比对，不需要安装任何依赖。实测环境：Node v26.13.1（npm 10+ 同理）。
-`npm run demo` 与 `npx vitest run` 在 Node ≥18 下不需要浏览器，只有 Playwright 需要 `install chromium`。
+源码与测试文件本身，打开即可逐条比对，不需要安装任何依赖。
+Node 版本由 `.nvmrc`（22）与 `package.json` 的 `engines.node`（`>=22 <23`）声明，按 Node 22 LTS + `npm ci` 复现。
+实测：全部脚本（`npm ci`、`tsc -b`、`vitest run`、`demo`、`capture`、`vite build`、`prod-check`、`repro`）
+都在 Node v22.14.0（npm 10.9.2）下跑过一遍，`vitest run` 15 文件 115 用例全绿，`npm run repro` 末行 `REPRO_EXIT=0`；
+作者机默认 Node 为 v26.13.1，两套都验证过。
+`npm run demo` 与 `npx vitest run` 不需要浏览器，只有 Playwright 需要 `install chromium`。
 
 ## 测试
 
 ```
 npm run typecheck           # tsc -b，0 错误
-npm test                    # Vitest + React Testing Library，106 用例 / 13 文件（含 sessionStorage 白名单与恢复校验、原型污染防护、控制字符拦截、utm 净化、图形码 canvas 绘制与「答案不进 DOM」、XSS 文本节点、自由文本上限、PDF 文件头校验）
+npm test                    # Vitest + React Testing Library，115 用例 / 15 文件（含 sessionStorage 白名单与恢复校验、原型污染防护、控制字符拦截、utm 净化、图形码 canvas 绘制与「答案不进 DOM」、XSS 文本节点、自由文本上限、PDF 文件头校验）
 npm run test:e2e            # Playwright 6 用例：三步并断言成功页、duplicate 分支、PDF 上传、假时钟走完 60 秒倒计时边界、移动端溢出、非 /join 入口归一
-npm run demo                # 纯 Node 离线跑核心逻辑（不启浏览器）21 条检查，输出 docs/checks/demo-output.txt，末行 DEMO_EXIT=0
+npm run demo                # 纯 Node 离线跑核心逻辑（不启浏览器）23 条检查，含 jsdom 里真挂载 CaptchaBox 记录 canvas 绘制指令，输出 docs/checks/demo-output.txt，末行 DEMO_EXIT=0
 npm run repro               # 一键复现：串行跑 tsc/vitest/demo/build/prod-check，逐条退出码写进 docs/checks/repro.txt，末行 REPRO_EXIT=0
 npm run check:prod          # 扫 dist 产物：不得含固定图形码分支与 data-code；CSP meta 存在、无内联 script；再起 vite preview 用 playwright 验首屏无违规，结果写 docs/checks/prod-build.txt
 npm run shots               # 重新生成 publish/docs/screenshots 截图与 publish/docs/checks/ac-states.log
 npm run determinism         # 连续两轮截图，去掉首列时间戳后逐字节比对状态日志，末行 DETERMINISM_EXIT=0
-npm run verify:remote       # 匿名下载已推送的 codeload tar.gz，打印 REMOTE 字节数 / sha256 / 文件数，末行 REMOTE_EXIT=0
+npm run verify:remote       # 匿名下载已推送的 codeload tar.gz，打印 REMOTE 字节数 / sha256 / 文件数，并用解包后逐文件 sha256 比对 main / 短 sha / 全 sha 三个 URL 是否同一制品（末行 TREE_MATCH=True files=N）
 ```
 
 ## 目录
@@ -72,7 +76,8 @@ docs/checks/ac-states.log   截图脚本采集到的真实状态文本
 意向类型/工位数/入驻月份/渠道/推荐说明、联系人姓名/职务/微信号）；手机号、短信验证码、图形验证码、
 隐私授权勾选、商业计划书附件都不在白名单内，因此 `sessionStorage["join.form.draft.v1"]` 中
 不可能出现手机号、验证码或附件引用。白名单之外还有 `STORAGE_DENYLIST` 作为显式黑名单，
-`tests/unit/draft.test.ts`、`tests/draft-whitelist.test.ts` 与 `e2e/join-flow.spec.ts` 三处都在断言这一点。
+`tests/unit/draft.test.ts`、`tests/unit/draft-whitelist.test.ts` 与 `e2e/join-flow.spec.ts` 三处都在断言这一点；
+`npm run demo` 的 `[21] draft_storage` 会把 `sessionStorage` 的键名与 `has_mobile` / `has_sms` / `has_captcha` / `has_attachment` 一并打印出来。
 暂存只在用户真正改动表单后才写入（`draftDirty`），页面挂载本身不会覆盖已有暂存。
 utm 不参与暂存：只在 `readUtm` 读取时按 `[A-Za-z0-9._-]` 白名单净化一次，净化结果随请求体提交。
 

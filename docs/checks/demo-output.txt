@@ -19,5 +19,7 @@
 [18] captcha_no_dom_answer dom_answer_absent=true aria_leak=0 fixed_only_in_dev=true
 [19] countdown_gate disabled_at_60=true enabled_at_0=false label_at_60="60 秒后重新获取" label_at_0="获取短信验证码"
 [20] upload_magic evil_pdf_blocked=true evil_upload_calls=0 error="文件内容不是有效的 PDF" accept_attr=".pdf,application/pdf" good_pdf_pass=true good_upload_calls=1
-[summary] checks=21 failed=0
+[21] draft_storage storage=join.form.draft.v1 keys=join.form.draft.v1,company.company_name,company.credit_code,company.industry,company.scale,company.founded_year,company.intro,intent.intent_types,intent.seats,intent.move_in_month,intent.channel,intent.referral_note,contact.contact_name,contact.title,contact.wechat has_mobile=false has_sms=false has_captcha=false has_attachment=false whitelist_ok=true denylist_ok=true
+[22] captcha_canvas canvas=112x40 glyphs=4 glyph_text="AB12" noise_lines=4 clear_rect=1 fill_rect=1 dom_text_len=0 dom_has_code=false font="bold 22px Menlo, Consolas, monospace"
+[summary] checks=23 failed=0
 DEMO_EXIT=0

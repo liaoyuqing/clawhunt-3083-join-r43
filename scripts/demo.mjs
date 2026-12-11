@@ -72,6 +72,81 @@ async function loadMagicLib() {
   return import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
 }
 
+/** 把 CaptchaBox 打成可渲染模块（连同 React 一起打进 bundle，避免与宿主 react-dom 出现两份实例）。 */
+async function loadCaptchaCanvas() {
+  const result = await build({
+    stdin: {
+      contents: [
+        "import { createElement } from \"react\";",
+        "import { createRoot } from \"react-dom/client\";",
+        "import { CaptchaBox } from \"./src/components/CaptchaBox.tsx\";",
+        "export function paint(container, code) {",
+        "  const root = createRoot(container);",
+        "  root.render(createElement(CaptchaBox, { code, onRefresh: () => undefined, issued: true }));",
+        "}",
+        "export { act } from \"react\";"
+      ].join("\n"),
+      resolveDir: ROOT,
+      loader: "ts"
+    },
+    bundle: true,
+    format: "esm",
+    write: false,
+    platform: "node",
+    jsx: "automatic",
+    define: { "process.env.NODE_ENV": "\"development\"" },
+    banner: { js: 'import { createRequire as __cr } from "node:module"; const require = __cr(import.meta.url);' }
+  });
+  const tmpFile = resolve(ROOT, ".demo-captcha.mjs");
+  writeFileSync(tmpFile, result.outputFiles[0].text, "utf8");
+  const mod = await import(pathToFileURL(tmpFile).href);
+  rmSync(tmpFile, { force: true });
+  return mod;
+}
+
+/** 在 jsdom 里真渲染一次 CaptchaBox，用记录式的 2d 上下文捕获每一次绘制指令。 */
+async function measureCaptchaCanvas(code) {
+  const { JSDOM } = await import("jsdom");
+  const canvasMod = await loadCaptchaCanvas();
+  const dom = new JSDOM("<!doctype html><div id=root></div>");
+  const { window } = dom;
+  const ops = [];
+  window.HTMLCanvasElement.prototype.getContext = function getContext() {
+    if (!this.__ctx) {
+      const ctx = {};
+      for (const m of ["clearRect", "fillRect", "stroke", "fillText", "beginPath", "moveTo", "lineTo", "save", "restore", "translate", "rotate"]) {
+        ctx[m] = (...args) => ops.push([m, ...args]);
+      }
+      for (const p of ["fillStyle", "strokeStyle", "textAlign", "textBaseline", "font"]) {
+        Object.defineProperty(ctx, p, { set: (v) => ops.push([p, v]), get: () => "" });
+      }
+      this.__ctx = ctx;
+    }
+    return this.__ctx;
+  };
+  globalThis.window = window;
+  globalThis.document = window.document;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  const container = window.document.getElementById("root");
+  await canvasMod.act(async () => { canvasMod.paint(container, code); });
+  await canvasMod.act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+  const canvas = container.querySelector("[data-testid=captcha-canvas]");
+  const tokenSpan = container.querySelector("[data-testid=captcha-token-state]");
+  const count = (name) => ops.filter((o) => o[0] === name).length;
+  return {
+    width: Number(canvas.getAttribute("width")),
+    height: Number(canvas.getAttribute("height")),
+    glyphs: ops.filter((o) => o[0] === "fillText").map((o) => String(o[1])),
+    strokes: count("stroke"),
+    clearRect: count("clearRect"),
+    fillRect: count("fillRect"),
+    font: (ops.find((o) => o[0] === "font") ?? [])[1],
+    domTextLen: (tokenSpan.textContent ?? "").replace(/\s+/g, "").length,
+    canvasTextLen: (canvas.textContent ?? "").length,
+    codeInHtml: window.document.body.innerHTML.includes(code)
+  };
+}
+
 /** 把 StepContact 打成可渲染模块，供 [19] 在假时钟下断言按钮的门控（不真实等待）。 */
 async function loadCountdownGate() {
   const result = await build({
@@ -344,6 +419,37 @@ log(
     " error=" + JSON.stringify(evilOutcome.error) + " accept_attr=" + JSON.stringify(acceptAttr) +
     " good_pdf_pass=" + goodPdfPass + " good_upload_calls=" + goodUploadCalls
 );
+/* 21. 暂存白名单与禁用清单：手机号 / 短信码 / 图形码 / 授权勾选 / 附件都不落盘，白名单 14 条一条不多一条不少。 */
+const fullForm = {
+  ...lib.EMPTY_FORM,
+  company: { company_name: "游隼数据科技有限公司", credit_code: "91310000MA1Y3K2N5T", industry: "digital_economy", scale: "medium", founded_year: "2016", intro: "游隼数据是一家面向制造企业的数据产品公司。" },
+  intent: { intent_types: ["office_space"], seats: 18, move_in_month: "2026-12", channel: "referral", referral_note: "园区伙伴引荐" },
+  contact: { contact_name: "林知远", title: "founder", mobile: "13900001111", sms_code: "246810", captcha: "AB12", wechat: "linzhiyuan", agreed: true },
+  business_plan: { file_name: "business-plan.pdf", size_kb: 12 }
+};
+const draftStorage2 = memoryStorage();
+lib.saveDraft(fullForm, draftStorage2);
+const draftRaw = draftStorage2.getItem(lib.DRAFT_STORAGE_KEY) ?? "";
+const draftObj = JSON.parse(draftRaw || "{}").data ?? {};
+const storedPaths = Object.keys(draftObj).flatMap((k) => Object.keys(draftObj[k] ?? {}).map((f) => k + "." + f));
+const storedKeys = [lib.DRAFT_STORAGE_KEY].concat(storedPaths);
+const whitelist = ["company.company_name", "company.credit_code", "company.industry", "company.scale", "company.founded_year", "company.intro", "intent.intent_types", "intent.seats", "intent.move_in_month", "intent.channel", "intent.referral_note", "contact.contact_name", "contact.title", "contact.wechat"];
+const denylist = ["mobile", "sms_code", "captcha", "agreed", "business_plan", "business_plan_file_name"];
+const hasMobile = draftRaw.includes("13900001111") || storedKeys.some((k) => k.split(".").pop() === "mobile");
+const hasSms = draftRaw.includes("246810") || storedKeys.some((k) => k.includes("sms"));
+const hasCaptcha = draftRaw.includes("AB12") || storedKeys.some((k) => k.includes("captcha"));
+const hasAttachment = draftRaw.includes("business-plan.pdf") || storedKeys.some((k) => k.includes("business_plan"));
+const whitelistOk = !hasMobile && !hasSms && !hasCaptcha && storedPaths.length === whitelist.length && whitelist.every((p) => storedPaths.includes(p));
+const denyOk = denylist.every((p) => !draftRaw.includes(p)) && !hasAttachment;
+log("[21] draft_storage storage=" + lib.DRAFT_STORAGE_KEY + " keys=" + storedKeys.join(",") + " has_mobile=" + hasMobile + " has_sms=" + hasSms + " has_captcha=" + hasCaptcha + " has_attachment=" + hasAttachment + " whitelist_ok=" + whitelistOk + " denylist_ok=" + denyOk);
+
+/* 22. 图形验证码真渲染：jsdom 里挂载 CaptchaBox，记录 ctx 的每一次调用——画布 112x40、逐字 fillText 4 次、干扰线 stroke 4 次，答案不进 DOM 文本。 */
+const canvasInfo = await measureCaptchaCanvas("AB12");
+const canvasOk = canvasInfo.width === 112 && canvasInfo.height === 40 && canvasInfo.glyphs.join("") === "AB12" && canvasInfo.strokes === 4
+  && canvasInfo.canvasTextLen === 0 && canvasInfo.codeInHtml === false;
+log("[22] captcha_canvas canvas=" + canvasInfo.width + "x" + canvasInfo.height + " glyphs=" + canvasInfo.glyphs.length + " glyph_text=" + JSON.stringify(canvasInfo.glyphs.join(""))
+  + " noise_lines=" + canvasInfo.strokes + " clear_rect=" + canvasInfo.clearRect + " fill_rect=" + canvasInfo.fillRect
+  + " dom_text_len=" + canvasInfo.canvasTextLen + " dom_has_code=" + canvasInfo.codeInHtml + " font=" + JSON.stringify(canvasInfo.font));
 const expectations = [
   emptyAll.length >= 5,
   acceptedLen === 501 && Boolean(introError),
@@ -365,11 +471,15 @@ const expectations = [
   domAnswerAbsent && uiAnswerAbsent && ariaLeak === 0 && fixedOnlyInDev,
   countdownOk,
   uploadMagicOk,
-  !utmPayloadHasPercent && utmPayloadNoAngle
+  !utmPayloadHasPercent && utmPayloadNoAngle,
+  whitelistOk && denyOk,
+  canvasOk
 ];
 const failed = expectations.filter((ok) => !ok).length;
 log("[summary] checks=" + expectations.length + " failed=" + failed);
 log("DEMO_EXIT=" + (failed === 0 ? 0 : 1));
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, lines.join("\n") + "\n", "utf8");
-if (failed !== 0) process.exitCode = 1;
+/* 显式退出：脚本末尾的 jsdom + React 调度器会留下 MessagePort 句柄，事件循环不会自然结束，
+   进程会一直挂着（Node 22 与 Node 26 实测均如此）。输出文件已同步写完，这里按退出码主动结束进程。 */
+process.exit(failed === 0 ? 0 : 1);

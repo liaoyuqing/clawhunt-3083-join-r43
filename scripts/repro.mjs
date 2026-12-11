@@ -33,6 +33,8 @@ const steps = [
 
 /* 只保留有信息量的行：统计行、机器可读检查行与失败行；
    jsdom 的 "Not implemented: window.scrollTo" 之类噪声不计（测试本身通过）。 */
+/* 日志里不留终端颜色码：vt/esbuild 的 ANSI 序列会让复现日志在别的机器上乱码。 */
+const ANSI_RE = /\u001b\[[0-9;]*m/g;
 const KEEP = /^(\s*Test Files|\s*Tests|\s*Duration|\[\d+\]|\[summary\]|\[1b\]|DEMO_EXIT=|PROD_BUILD_EXIT=|REPRO_EXIT=|FAIL|failed)/;
 const NOISE = /Not implemented:/;
 
@@ -43,7 +45,7 @@ let failed = 0;
 for (const step of steps) {
   const started = Date.now();
   const r = spawnSync(step.cmd, step.args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-  const raw = REL((r.stdout || "") + (r.stderr || ""))
+  const raw = REL(((r.stdout || "") + (r.stderr || "")).replace(ANSI_RE, ""))
     .split(/\r?\n/)
     .filter((l) => l.trim())
     .filter((l) => !NOISE.test(l));
