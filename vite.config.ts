@@ -41,9 +41,9 @@ export default defineConfig(({ command }) => ({
     host: "127.0.0.1",
     port: 4317,
     strictPort: true,
-    // 依赖走共享池 junction，真实路径在 \.cache\deps 下；放宽 fs 白名单与 watch 忽略，避免 dev 逐文件预打包
+    // 依赖可能是软链/junction 到仓外目录；放宽 fs 白名单与 watch 忽略，避免 dev 逐文件预打包
     fs: { strict: false, allow: [".", "..", "../..", "../../..", "../../../..", "../../../../.."] },
-    watch: { ignored: ["**/node_modules/**", "**/node_modules_old_npm/**", "**/dist/**"] }
+    watch: { ignored: ["**/node_modules/**", "**/dist/**"] }
   },
   // 预打包 TDesign 这类大依赖，避免 dev 首屏逐文件抓取上百个模块
   optimizeDeps: { include: ["react", "react-dom/client", "tdesign-react", "tdesign-icons-react"] },

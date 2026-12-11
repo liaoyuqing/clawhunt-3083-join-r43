@@ -1,19 +1,19 @@
 $ npm run repro
 
-$ tsc -b   (4.7s)
+$ tsc -b   (2.9s)
   first: 
   last:  
   exit:  0
 
-$ vitest run   (41.6s)
-  first: RUN  v3.2.4 E:/AI接单/Clawhunt-5/delivery/work/3083/join-app-r14
-  last:  at renderRootSync (E:\AI接单\.cache\deps\js\e6e7226400c7\node_modules\react-dom\cjs\react-dom.development.js:26473:7) undefined
+$ vitest run   (36.7s)
+  first: RUN  v3.2.4 .
+  last:  stderr | tests/unit/join-page.test.tsx > 图形验证码画布与输入校验 > 图形验证码不区分大小写：输入小写也能通过校验
   stat:  Test Files  15 passed (15)
   stat:  Tests  115 passed (115)
-  stat:  Duration  39.45s (transform 13.14s, setup 14.47s, collect 129.64s, tests 11.49s, environment 22.42s, prepare 3.46s)
+  stat:  Duration  35.12s (transform 10.96s, setup 5.79s, collect 124.39s, tests 9.83s, environment 10.91s, prepare 1.98s)
   exit:  0
 
-$ demo   (3.8s)
+$ demo   (2.3s)
   first: [1] empty_form company=5 intent=4 contact=5 total=14
   last:  DEMO_EXIT=0
   stat:  [1] empty_form company=5 intent=4 contact=5 total=14
@@ -41,17 +41,17 @@ $ demo   (3.8s)
   stat:  DEMO_EXIT=0
   exit:  0
 
-$ demo-determinism   (8.0s)
+$ demo-determinism   (5.3s)
   first: DEMO_DETERMINISM_LINES=23 DEMO_DETERMINISM_DIFFS=0
   last:  DEMO_DETERMINISM_EXIT=0
   exit:  0
 
-$ build   (48.6s)
+$ build   (37.3s)
   first: vite v7.1.12 building for production...
   last:  - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
   exit:  0
 
-$ prod-check   (4.6s)
+$ prod-check   (3.5s)
   first: # dist/assets/*.js 与 dist/index.html 扫描（构建产物，不含 node_modules）
   last:  PROD_BUILD_EXIT=0
   stat:  PROD_BUILD_EXIT=0
