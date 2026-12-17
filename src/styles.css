@@ -27,6 +27,7 @@ body {
 .error-banner { margin-top: 16px; }
 .summary-card { border: 1px solid #e3e7ee; border-radius: 10px; padding: 14px 16px; }
 .summary-card h4 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.summary-intro { white-space: pre-wrap; overflow-wrap: anywhere; }
 .success-wrap { max-width: 720px; margin: 0 auto; }
 .success-card { background: #fff; border-radius: 14px; padding: 36px 28px; text-align: center; box-shadow: 0 2px 12px rgba(20, 40, 80, 0.07); }
 .success-icon { color: #2ba471; }

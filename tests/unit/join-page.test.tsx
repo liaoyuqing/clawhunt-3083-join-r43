@@ -473,6 +473,16 @@ describe("确认摘要与商业计划书上传", () => {
     expect(byTestId(el, "summary-contact").textContent).not.toContain(MOBILE);
     expect(byTestId(el, "summary-intent").textContent).toContain("24");
     expect(byTestId(el, "summary-bp").textContent).toContain("business-plan-v3.pdf");
+    // 返修：统一社会信用代码 / 企业简介 / 推荐说明 / 微信号 也要进第 3 步的确认摘要
+    expect(byTestId(el, "summary-credit-code").textContent).toContain(form.company.credit_code);
+    expect(byTestId(el, "summary-intro").textContent).toContain(form.company.intro);
+    expect(byTestId(el, "summary-referral").textContent).toContain(form.intent.referral_note);
+    expect(byTestId(el, "summary-wechat").textContent).toContain(form.contact.wechat);
+    // 完整手机号与两个验证码不得进摘要
+    const summary = byTestId(el, "summary").textContent ?? "";
+    expect(summary).not.toContain(MOBILE);
+    expect(summary).not.toContain(SMS_CODE);
+    expect(summary).not.toContain(form.contact.captcha);
   });
 
   it("PDF 上传显示进度条，可删除后重传", async () => {

@@ -72,6 +72,8 @@ async function main() {
     note(`step1 error banner="${errText.trim()}" hints=${JSON.stringify(fieldHints.filter((t) => t.includes("请")))}`);
 
     await page.getByTestId("field-company_name").locator("input").fill("游隼数据科技有限公司");
+    // 返修：四项曾缺席确认摘要的字段也填上，截图与 ac-states.log 的摘要才能覆盖它们
+    await page.getByTestId("field-credit_code").locator("input").fill("91310000MA1FL7X23K");
     await page.getByTestId("field-intro").fill("面向制造业的数据治理与工业软件服务商，服务 120 家规上企业。");
     await pick(page, page.locator(".t-form__item").filter({ hasText: "产业方向" }).first(), "数字经济");
     await pick(page, page.locator(".t-form__item").filter({ hasText: "企业规模" }).first(), "50-199 人");
@@ -91,11 +93,13 @@ async function main() {
     await pick(page, page.locator(".t-form__item").filter({ hasText: "预计入驻月份" }).first(), `${now.getFullYear()} 年 ${now.getMonth() + 1} 月`);
     await page.screenshot({ path: resolve(SHOTS, "step2-intent.png"), fullPage: true });
     await page.locator(".t-radio__label", { hasText: "会员推荐" }).first().click();
+    await page.getByTestId("field-referral_note").fill("由会员企业海岚科技推荐");
     await page.getByTestId("btn-next").click();
     await page.locator("[data-step=\"3\"]").waitFor();
     await page.getByTestId("field-contact_name").locator("input").fill("林知远");
     await page.locator(".t-radio__label", { hasText: "创始人 / 合伙人" }).first().click();
     await page.getByTestId("field-mobile").locator("input").fill("13800138000");
+    await page.getByTestId("field-wechat").locator("input").fill("lin_zy_demo");
     await page.getByTestId("sms-send").click();
     await page.waitForFunction(() => document.querySelector("[data-testid=sms-send]")?.textContent?.includes("秒"));
     const draftRaw = await page.evaluate(() => window.sessionStorage.getItem("join.form.draft.v1") ?? "");
@@ -106,7 +110,8 @@ async function main() {
     const code = FIXED_CAPTCHA;
     await page.getByTestId("field-captcha").locator("input").fill(code);
     await page.getByTestId("field-agreed").locator(".t-checkbox__input").click();
-    note(`captcha=${code} summary="${(await page.getByTestId("summary").innerText()).replace(/\s+/g, " ").slice(0, 160)}"`);
+    // 摘要在返修后变长：放宽截断上限，让信用代码/简介/推荐说明/微信号都能在日志里看到
+    note(`captcha=${code} summary="${(await page.getByTestId("summary").innerText()).replace(/\s+/g, " ").slice(0, 400)}"`);
     await page.getByTestId("btn-submit").click();
     await page.getByTestId("success-card").waitFor();
     note(`success no="${await page.getByTestId("application-no").innerText()}" sla="${await page.getByTestId("success-sla").innerText()}"`);

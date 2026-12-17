@@ -1,15 +1,16 @@
-REMOTE_URL=https://codeload.github.com/liaoyuqing/clawhunt-3083-join-r43/tar.gz/dbf2cb4f
+NOTE: docs/checks/remote-check.txt 由 scripts/verify-remote.mjs 匿名核验生成；此处为本次返修推送前对上一提交 47f118ac（返修前源码树，74 文件）的实测记录；本次推送后新 HEAD 的核验结果见交付正文 3083-v3.md 与复核记录 REVIEW-ROUND-32.md。
+REMOTE_URL=https://codeload.github.com/liaoyuqing/clawhunt-3083-join-r43/tar.gz/47f118ac
 REMOTE_HTTP=200
-REMOTE_BASELINE_REF=dbf2cb4f (resolved dbf2cb4f) 基准：交付正文里的短 sha 取包 URL
-REMOTE_SHORT_SHA=dbf2cb4f REMOTE_FULL_SHA=dbf2cb4f0aa9b708f77db7171a3779b917c6a848
-REMOTE_TAR_BYTES=735239
-REMOTE_SHA256=335cec1ee04b6d5ef84f79ac0412a4fc3ed40c1dfd58d0574e3f3a14215aa47a
-REMOTE_FILES=73 REMOTE_BYTES=1069432
-REMOTE_SPLIT src=20 tests=18 e2e=1 scripts=7 screenshots=7 checks=8 root=12
+REMOTE_BASELINE_REF=47f118ac (resolved 47f118ac) 基准：交付正文里的短 sha 取包 URL
+REMOTE_SHORT_SHA=47f118ac REMOTE_FULL_SHA=47f118accc6e799e40336ef08ee6c9f71279731d
+REMOTE_TAR_BYTES=735741
+REMOTE_SHA256=6c490081d950c6fb6da00554b3eb20a0d3917003a6223037b444794889683a08
+REMOTE_FILES=74 REMOTE_BYTES=1070604
+REMOTE_SPLIT src=20 tests=18 e2e=1 scripts=7 screenshots=7 checks=9 root=12
 REMOTE_GITDIRS=0 REMOTE_ENV_LEAKS=0
-REMOTE_ROOT_PREFIX=clawhunt-3083-join-r43-dbf2cb4f/
-REMOTE_REF main=main tar_bytes=735205 tree_matches_base=true
-REMOTE_REF short-sha=dbf2cb4f tar_bytes=735239 tree_matches_base=true
-REMOTE_REF full-sha=dbf2cb4f0aa9b708f77db7171a3779b917c6a848 tar_bytes=735346 tree_matches_base=true
-TREE_MATCH=True files=73
+REMOTE_ROOT_PREFIX=clawhunt-3083-join-r43-47f118ac/
+REMOTE_REF main=main tar_bytes=735711 tree_matches_base=true
+REMOTE_REF short-sha=47f118ac tar_bytes=735741 tree_matches_base=true
+REMOTE_REF full-sha=47f118accc6e799e40336ef08ee6c9f71279731d tar_bytes=735954 tree_matches_base=true
+TREE_MATCH=True files=74
 REMOTE_EXIT=0

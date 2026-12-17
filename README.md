@@ -23,17 +23,17 @@ npm run preview             # 预览构建产物，127.0.0.1:4318
 不联网也能核对的部分：`docs/checks/*.log`（提交那次实跑的原始输出）、`docs/screenshots/*.png`、
 源码与测试文件本身，打开即可逐条比对，不需要安装任何依赖。
 Node 版本由 `.nvmrc`（22）与 `package.json` 的 `engines.node`（`>=22 <23`）声明，按 Node 22 LTS + `npm ci` 复现。
-实测：在空树副本上用 Node v22.14.0 / npm 10.9.2 执行 `npm ci`（224 包）与 `npx vitest run`（15 文件 115 用例全绿），
+实测：在空树副本上用 Node v22.22.2 / npm 11.12.1 执行 `npm ci`（224 包）与 `npx vitest run`（16 文件 119 用例全绿），
 原始输出与退出码见 `docs/checks/node22.txt`；`tsc -b`、`vitest run`、`demo`、`vite build`、`prod-check`、`repro`
-也在 Node v22.14.0 下逐条退出码 0（`docs/checks/repro.txt` 末行 `REPRO_EXIT=0`）。
-作者机默认 Node 为 v26.13.1（npm 11.20.0），截图脚本 `capture.mjs` 在该默认版本下生成 `docs/screenshots/` 与 `docs/checks/ac-states.log`。
+也在 Node v22.22.2 下逐条退出码 0（`docs/checks/repro.txt` 末行 `REPRO_EXIT=0`）。
+截图脚本 `capture.mjs`、E2E 与上述命令都在同一个 Node v22.22.2 / npm 11.12.1 环境里实跑，生成 `docs/screenshots/` 与 `docs/checks/ac-states.log`。
 `npm run demo` 与 `npx vitest run` 不需要浏览器，只有 Playwright 需要 `install chromium`。
 
 ## 测试
 
 ```
 npm run typecheck           # tsc -b，0 错误
-npm test                    # Vitest + React Testing Library，115 用例 / 15 文件（含 sessionStorage 白名单与恢复校验、原型污染防护、控制字符拦截、utm 净化、图形码 canvas 绘制与「答案不进 DOM」、XSS 文本节点、自由文本上限、PDF 文件头校验）
+npm test                    # Vitest + React Testing Library，119 用例 / 16 文件（含 sessionStorage 白名单与恢复校验、原型污染防护、控制字符拦截、utm 净化、图形码 canvas 绘制与「答案不进 DOM」、XSS 文本节点、自由文本上限、PDF 文件头校验；确认摘要的完整字段与「未填写」占位由 tests/unit/summary-view.test.tsx 与 join-page.test.tsx 覆盖）
 npm run test:e2e            # Playwright 6 用例：三步并断言成功页、duplicate 分支、PDF 上传、假时钟走完 60 秒倒计时边界、移动端溢出、非 /join 入口归一
 npm run demo                # 纯 Node 离线跑核心逻辑（不启浏览器）23 条检查，含 jsdom 里真挂载 CaptchaBox 记录 canvas 绘制指令，输出 docs/checks/demo-output.txt，末行 DEMO_EXIT=0
 npm run repro               # 一键复现：串行跑 tsc/vitest/demo/build/prod-check，逐条退出码写进 docs/checks/repro.txt，末行 REPRO_EXIT=0
@@ -48,7 +48,7 @@ npm run verify:remote       # 匿名下载已推送的 codeload tar.gz，打印 
 ```
 src/JoinPage.tsx            三步状态机、校验、暂存、提交（入口组件）
 src/components/Step*.tsx    三个步骤组件（企业信息 / 需求意向 / 联系人确认）
-src/components/SummaryView  确认摘要（手机号脱敏）
+src/components/SummaryView  确认摘要（统一社会信用代码 / 企业简介 / 推荐说明 / 微信号齐列，未填显示「未填写」；手机号脱敏，验证码不进摘要）
 src/components/SuccessView  成功页，created 与 duplicate 共用一套「已收到」提示
 src/lib/validation.ts       各步字段校验与 500 字上限常量
 src/lib/draft.ts            会话暂存白名单 / 读取 / 清除

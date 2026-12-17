@@ -6,6 +6,10 @@ const INTRO = "面向制造业的数据治理与工业软件服务商，服务 1
 const DUPLICATE_APPLICATION_NO = "JN-2026-004271";
 // 图形验证码在生产/预览里只存在于 canvas 像素；webServer 以 VITE_CAPTCHA_FIXED=TEST 起 dev 服务，故这里填固定值
 const FIXED_CAPTCHA = "TEST";
+// 返修：确认摘要需展示全部已填信息，E2E 也把这四项选填 / 必填内容填上再断言摘要
+const CREDIT_CODE = "91310000MA1FL7X23K";
+const REFERRAL_NOTE = "由会员企业海岚科技推荐";
+const WECHAT = "lin_zy_demo";
 
 async function pickOption(page: Page, itemLocator: ReturnType<Page["locator"]>, label: string) {
   await itemLocator.locator(".t-input__inner").first().click();
@@ -23,6 +27,7 @@ function formItem(page: Page, label: string) {
 
 async function fillStep1(page: Page) {
   await page.getByTestId("field-company_name").locator("input").fill(COMPANY);
+  await page.getByTestId("field-credit_code").locator("input").fill(CREDIT_CODE);
   await page.getByTestId("field-intro").fill(INTRO);
   await pickOption(page, formItem(page, "产业方向"), "数字经济");
   await pickOption(page, formItem(page, "企业规模"), "50-199 人");
@@ -34,6 +39,7 @@ async function fillStep2(page: Page) {
   await formItem(page, "预计工位数").locator("input.t-input__inner").fill("18");
   await pickOption(page, formItem(page, "预计入驻月份"), monthLabel());
   await page.locator(".t-radio__label", { hasText: "会员推荐" }).first().click();
+  await page.getByTestId("field-referral_note").fill(REFERRAL_NOTE);
 }
 
 async function goToStep(page: Page, step: number) {
@@ -72,6 +78,7 @@ test("三步表单走完并提交成功，sessionStorage 不含手机号与验�
   await page.getByTestId("field-contact_name").locator("input").fill("林知远");
   await page.locator(".t-radio__label", { hasText: "创始人 / 合伙人" }).first().click();
   await page.getByTestId("field-mobile").locator("input").fill("13800138000");
+  await page.getByTestId("field-wechat").locator("input").fill(WECHAT);
   await page.getByTestId("sms-send").click();
   await expect(page.getByTestId("sms-send")).toHaveText("60 秒后重新获取");
   // TDesign 用 div 渲染按钮并把 disabled 当成自定义属性，故断言 t-is-disabled 与 disabled 属性
@@ -92,6 +99,11 @@ test("三步表单走完并提交成功，sessionStorage 不含手机号与验�
   await page.getByTestId("field-agreed").locator(".t-checkbox__input").click();
 
   await expect(page.getByTestId("summary")).toContainText("138****8000");
+  await expect(page.getByTestId("summary")).not.toContainText("13800138000");
+  await expect(page.getByTestId("summary-credit-code")).toHaveText(`统一社会信用代码：${CREDIT_CODE}`);
+  await expect(page.getByTestId("summary-intro")).toHaveText(`企业简介：${INTRO}`);
+  await expect(page.getByTestId("summary-referral")).toHaveText(`推荐说明：${REFERRAL_NOTE}`);
+  await expect(page.getByTestId("summary-wechat")).toHaveText(`微信号：${WECHAT}`);
   await page.getByTestId("btn-submit").click();
   await expect(page.getByTestId("success-card")).toBeVisible();
   await expect(page.getByTestId("application-no")).toHaveText(/^JN-\d{4}-\d{6}$/);
